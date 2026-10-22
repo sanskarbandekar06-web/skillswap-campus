@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Sidebar } from '../components/common/Sidebar'
 import { Header } from '../components/common/Header'
 import { WelcomeBanner } from '../components/dashboard/WelcomeBanner'
@@ -32,6 +32,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false)
   const [isProposeSwapOpen, setIsProposeSwapOpen] = useState(false)
   const [targetCard, setTargetCard] = useState<StudentSkillCardData | null>(null)
+
+  // Automatically trigger onboarding modal for new un-onboarded students
+  useEffect(() => {
+    if (user && !user.is_onboarded) {
+      setIsOnboardingOpen(true)
+    }
+  }, [user?.id, user?.is_onboarded])
 
   // Review modal state
   const [reviewSession, setReviewSession] = useState<{ id: string; recipientId: string; recipientName: string } | null>(null)

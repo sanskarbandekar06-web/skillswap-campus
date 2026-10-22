@@ -1,5 +1,6 @@
 import { storage } from './storageService'
 import { Profile, StudentSkill } from '../types/database.types'
+import { supabase, isSupabaseConfigured } from '../lib/supabase'
 
 export interface SkillFilterOptions {
   query?: string
@@ -16,6 +17,9 @@ export interface StudentSkillCardData {
   learnSkills: StudentSkill[]
   isSaved?: boolean
 }
+
+const isValidUUID = (id: string): boolean =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
 
 export const skillsService = {
   getAllStudentSkills(): StudentSkill[] {
@@ -114,6 +118,26 @@ export const skillsService = {
     }
     all.push(newSkill)
     storage.saveSkills(all)
+
+    if (isSupabaseConfigured && isValidUUID(skill.user_id)) {
+      supabase
+        .from('student_skills')
+        .insert([{
+          user_id: skill.user_id,
+          skill_name: skill.skill_name,
+          category: skill.category,
+          skill_type: skill.skill_type,
+          proficiency: skill.proficiency,
+          description: skill.description,
+          is_active: skill.is_active ?? true
+        }])
+        .then(({ error }) => {
+          if (error) {
+            console.warn('Supabase student_skills insert error:', error.message)
+          }
+        })
+    }
+
     return newSkill
   },
 
@@ -129,12 +153,33 @@ export const skillsService = {
     }
     all[idx] = updated
     storage.saveSkills(all)
+
+    if (isSupabaseConfigured && isValidUUID(id)) {
+      supabase
+        .from('student_skills')
+        .update(updates)
+        .eq('id', id)
+        .then(({ error }) => {
+          if (error) console.warn('Supabase student_skills update error:', error.message)
+        })
+    }
+
     return updated
   },
 
   deleteSkill(id: string): void {
     const all = storage.getSkills()
     storage.saveSkills(all.filter((s) => s.id !== id))
+
+    if (isSupabaseConfigured && isValidUUID(id)) {
+      supabase
+        .from('student_skills')
+        .delete()
+        .eq('id', id)
+        .then(({ error }) => {
+          if (error) console.warn('Supabase student_skills delete error:', error.message)
+        })
+    }
   },
 
   toggleSaveSkill(studentId: string): boolean {

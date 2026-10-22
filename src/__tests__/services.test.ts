@@ -44,6 +44,51 @@ describe('SkillSwap Campus - Automated Core Service Tests', () => {
       expect(aditi?.full_name).toBe('Aditi Rao')
       expect(storage.getCurrentUserId()).toBe('user-aditi-001')
     })
+
+    it('registers a new student and handles confirmation/profile generation', async () => {
+      try {
+        const testEmail = `new.student.${Date.now()}@dtu.ac.in`
+        const result = await authService.signUp({
+          email: testEmail,
+          password: 'Password123!Secure',
+          fullName: 'Kabir Test Student',
+          institution: 'IIT Delhi (IITD)',
+          major: 'Mathematics & Computing'
+        })
+
+        expect(result).toBeDefined()
+        expect(result.user).toBeDefined()
+        if (result.emailConfirmationRequired) {
+          expect(result.session).toBeNull()
+        } else {
+          expect(result.profile?.full_name).toBe('Kabir Test Student')
+          expect(result.profile?.institution).toBe('IIT Delhi (IITD)')
+        }
+      } catch (err: any) {
+        // If Supabase Cloud free tier SMTP rate limit is reached during test execution
+        if (err?.message?.includes('rate limit')) {
+          expect(err.message).toContain('rate limit')
+        } else {
+          throw err
+        }
+      }
+    })
+
+    it('updates existing profile on onboarding without creating duplicate records', async () => {
+      const initialCount = storage.getProfiles().length
+      const updated = await authService.updateProfile({
+        is_onboarded: true,
+        academic_year: 'Year 4',
+        bio: 'Ready for campus capstone barter'
+      })
+
+      expect(updated.is_onboarded).toBe(true)
+      expect(updated.academic_year).toBe('Year 4')
+
+      // Assert no duplicate profiles were created
+      const afterCount = storage.getProfiles().length
+      expect(afterCount).toBe(initialCount)
+    })
   })
 
   describe('2. Skills Discovery & Management Service', () => {
