@@ -1,6 +1,10 @@
 -- ==============================================================================
 -- SkillSwap Campus - Schema Migration: Core Tables and Row Level Security
 -- Migration: 20261023000001_initial_schema.sql
+-- Idempotent & Safe Rerun Strategy:
+--   - Uses CREATE TABLE IF NOT EXISTS
+--   - Uses CREATE INDEX IF NOT EXISTS
+--   - Uses DROP POLICY IF EXISTS before every CREATE POLICY
 -- ==============================================================================
 
 -- 1. PROFILES TABLE
@@ -30,14 +34,18 @@ create table if not exists public.profiles (
 -- Enable RLS
 alter table public.profiles enable row level security;
 
+-- Policies for profiles
+drop policy if exists "Public profiles are viewable by authenticated users" on public.profiles;
 create policy "Public profiles are viewable by authenticated users"
   on public.profiles for select
   using (true);
 
+drop policy if exists "Users can insert their own profile" on public.profiles;
 create policy "Users can insert their own profile"
   on public.profiles for insert
   with check (auth.uid() = id);
 
+drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can update their own profile"
   on public.profiles for update
   using (auth.uid() = id);
@@ -54,6 +62,7 @@ create table if not exists public.skills (
 
 alter table public.skills enable row level security;
 
+drop policy if exists "Skills are viewable by all users" on public.skills;
 create policy "Skills are viewable by all users"
   on public.skills for select
   using (true);
@@ -73,16 +82,18 @@ create table if not exists public.student_skills (
   updated_at timestamptz default now() not null
 );
 
-create index idx_student_skills_user on public.student_skills(user_id);
-create index idx_student_skills_type on public.student_skills(skill_type);
-create index idx_student_skills_cat on public.student_skills(category);
+create index if not exists idx_student_skills_user on public.student_skills(user_id);
+create index if not exists idx_student_skills_type on public.student_skills(skill_type);
+create index if not exists idx_student_skills_cat on public.student_skills(category);
 
 alter table public.student_skills enable row level security;
 
+drop policy if exists "Student skills are viewable by all users" on public.student_skills;
 create policy "Student skills are viewable by all users"
   on public.student_skills for select
   using (is_active = true or auth.uid() = user_id);
 
+drop policy if exists "Users can manage their own skills" on public.student_skills;
 create policy "Users can manage their own skills"
   on public.student_skills for all
   using (auth.uid() = user_id)
@@ -106,19 +117,22 @@ create table if not exists public.skill_exchange_requests (
   updated_at timestamptz default now() not null
 );
 
-create index idx_exchange_requests_requester on public.skill_exchange_requests(requester_id);
-create index idx_exchange_requests_recipient on public.skill_exchange_requests(recipient_id);
+create index if not exists idx_exchange_requests_requester on public.skill_exchange_requests(requester_id);
+create index if not exists idx_exchange_requests_recipient on public.skill_exchange_requests(recipient_id);
 
 alter table public.skill_exchange_requests enable row level security;
 
+drop policy if exists "Users can view their own exchange requests" on public.skill_exchange_requests;
 create policy "Users can view their own exchange requests"
   on public.skill_exchange_requests for select
   using (auth.uid() = requester_id or auth.uid() = recipient_id);
 
+drop policy if exists "Users can create exchange requests" on public.skill_exchange_requests;
 create policy "Users can create exchange requests"
   on public.skill_exchange_requests for insert
   with check (auth.uid() = requester_id);
 
+drop policy if exists "Participants can update exchange requests" on public.skill_exchange_requests;
 create policy "Participants can update exchange requests"
   on public.skill_exchange_requests for update
   using (auth.uid() = requester_id or auth.uid() = recipient_id);
@@ -137,14 +151,16 @@ create table if not exists public.exchanges (
   created_at timestamptz default now() not null
 );
 
-create index idx_exchanges_participants on public.exchanges(student_a_id, student_b_id);
+create index if not exists idx_exchanges_participants on public.exchanges(student_a_id, student_b_id);
 
 alter table public.exchanges enable row level security;
 
+drop policy if exists "Participants can view their exchanges" on public.exchanges;
 create policy "Participants can view their exchanges"
   on public.exchanges for select
   using (auth.uid() = student_a_id or auth.uid() = student_b_id);
 
+drop policy if exists "Participants can update their exchanges" on public.exchanges;
 create policy "Participants can update their exchanges"
   on public.exchanges for update
   using (auth.uid() = student_a_id or auth.uid() = student_b_id);
@@ -165,15 +181,17 @@ create table if not exists public.sessions (
   created_at timestamptz default now() not null
 );
 
-create index idx_sessions_participants on public.sessions(host_id, participant_id);
-create index idx_sessions_time on public.sessions(scheduled_at);
+create index if not exists idx_sessions_participants on public.sessions(host_id, participant_id);
+create index if not exists idx_sessions_time on public.sessions(scheduled_at);
 
 alter table public.sessions enable row level security;
 
+drop policy if exists "Participants can view their sessions" on public.sessions;
 create policy "Participants can view their sessions"
   on public.sessions for select
   using (auth.uid() = host_id or auth.uid() = participant_id);
 
+drop policy if exists "Participants can manage their sessions" on public.sessions;
 create policy "Participants can manage their sessions"
   on public.sessions for all
   using (auth.uid() = host_id or auth.uid() = participant_id)
@@ -191,10 +209,12 @@ create table if not exists public.conversations (
 
 alter table public.conversations enable row level security;
 
+drop policy if exists "Participants can view their conversations" on public.conversations;
 create policy "Participants can view their conversations"
   on public.conversations for select
   using (auth.uid() = participant_one or auth.uid() = participant_two);
 
+drop policy if exists "Participants can insert conversations" on public.conversations;
 create policy "Participants can insert conversations"
   on public.conversations for insert
   with check (auth.uid() = participant_one or auth.uid() = participant_two);
@@ -208,10 +228,11 @@ create table if not exists public.messages (
   created_at timestamptz default now() not null
 );
 
-create index idx_messages_conversation on public.messages(conversation_id);
+create index if not exists idx_messages_conversation on public.messages(conversation_id);
 
 alter table public.messages enable row level security;
 
+drop policy if exists "Participants can view messages" on public.messages;
 create policy "Participants can view messages"
   on public.messages for select
   using (
@@ -222,6 +243,7 @@ create policy "Participants can view messages"
     )
   );
 
+drop policy if exists "Senders can insert messages in their conversations" on public.messages;
 create policy "Senders can insert messages in their conversations"
   on public.messages for insert
   with check (
@@ -246,14 +268,16 @@ create table if not exists public.reviews (
   unique (exchange_id, reviewer_id)
 );
 
-create index idx_reviews_recipient on public.reviews(recipient_id);
+create index if not exists idx_reviews_recipient on public.reviews(recipient_id);
 
 alter table public.reviews enable row level security;
 
+drop policy if exists "Reviews are viewable by everyone" on public.reviews;
 create policy "Reviews are viewable by everyone"
   on public.reviews for select
   using (true);
 
+drop policy if exists "Verified exchange participants can write reviews" on public.reviews;
 create policy "Verified exchange participants can write reviews"
   on public.reviews for insert
   with check (
@@ -277,10 +301,11 @@ create table if not exists public.notifications (
   created_at timestamptz default now() not null
 );
 
-create index idx_notifications_recipient on public.notifications(recipient_id);
+create index if not exists idx_notifications_recipient on public.notifications(recipient_id);
 
 alter table public.notifications enable row level security;
 
+drop policy if exists "Users can view and update their own notifications" on public.notifications;
 create policy "Users can view and update their own notifications"
   on public.notifications for all
   using (auth.uid() = recipient_id)
@@ -297,6 +322,7 @@ create table if not exists public.saved_skills (
 
 alter table public.saved_skills enable row level security;
 
+drop policy if exists "Users can manage their saved skills" on public.saved_skills;
 create policy "Users can manage their saved skills"
   on public.saved_skills for all
   using (auth.uid() = user_id)
@@ -317,10 +343,12 @@ create table if not exists public.portfolio_items (
 
 alter table public.portfolio_items enable row level security;
 
+drop policy if exists "Portfolio items viewable if public or owner" on public.portfolio_items;
 create policy "Portfolio items viewable if public or owner"
   on public.portfolio_items for select
   using (is_public = true or auth.uid() = user_id);
 
+drop policy if exists "Users can manage their portfolio items" on public.portfolio_items;
 create policy "Users can manage their portfolio items"
   on public.portfolio_items for all
   using (auth.uid() = user_id)
@@ -338,6 +366,7 @@ create table if not exists public.user_blocks (
 
 alter table public.user_blocks enable row level security;
 
+drop policy if exists "Users can manage their blocks" on public.user_blocks;
 create policy "Users can manage their blocks"
   on public.user_blocks for all
   using (auth.uid() = blocker_id)
