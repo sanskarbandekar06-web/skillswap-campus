@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#c3c0ff","on-tertiary-container":"#ffd2b1","on-tertiary-fixed":"#2f1500","tertiary-container":"#934e00","on-secondary-fixed-variant":"#005049","on-tertiary":"#ffffff","surface-container-high":"#dce9ff","on-error":"#ffffff","outline":"#777587","on-primary-container":"#dad7ff","tertiary-fixed":"#ffdcc3","surface-container":"#e5eeff","on-primary-fixed":"#0f0069","inverse-surface":"#213145","outline-variant":"#c7c4d8","tertiary":"#703a00","secondary-fixed":"#89f5e7","secondary-fixed-dim":"#6bd8cb","surface-container-highest":"#d3e4fe","error-container":"#ffdad6","inverse-on-surface":"#eaf1ff","surface":"#f8f9ff","surface-container-lowest":"#ffffff","surface-variant":"#d3e4fe","on-secondary":"#ffffff","secondary":"#006a61","primary-fixed":"#e2dfff","on-primary-fixed-variant":"#3323cc","secondary-container":"#86f2e4","inverse-primary":"#c3c0ff","surface-dim":"#cbdbf5","on-primary":"#ffffff","primary-container":"#4f46e5","surface-tint":"#4d44e3","on-error-container":"#93000a","on-secondary-fixed":"#00201d","tertiary-fixed-dim":"#ffb77d","on-surface":"#0b1c30","surface-container-low":"#eff4ff","surface-bright":"#f8f9ff","primary":"#3525cd","background":"#f8f9ff","on-tertiary-fixed-variant":"#6e3900","on-background":"#0b1c30","on-surface-variant":"#464555","on-secondary-container":"#006f66","error":"#ba1a1a"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-sm":"1rem","space-lg":"1.5rem","space-xl":"2.5rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","space-md":"1rem",gutter:"1.5rem","margin-sm":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"title-lg":["17px",{lineHeight:"24px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between py-5"><div class="flex flex-col gap-6"><div class="px-6 flex items-center gap-3"><img alt="SkillSwap Campus Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UKUBKIzmhv_cynJlJUZXMcb6TXW4x0DsDc3vu_CPe-uCZ107_p2Tt9jsUeinE83jvhsBlN2g4TjNRxLGDjV94u_tbzw5Xf6d0AByiYkmL8OxW_-YXi6OUWjiJnL3iUqqTfK5tdxsvnappHa_81Zl_eavkXmjVDTzrg-6B-67emM5bDKU4QCuQWDCB6OwjVoFrNbNbfIRePzjAu9K1UB1dJFtX3V1mhOGDsyYDoFy7Y_U0Cf4RuWakyl4Pk"/><div class="flex flex-col"><span class="font-title-lg text-title-lg text-on-surface leading-tight">SkillSwap</span><span class="font-label-sm text-label-sm text-primary-container tracking-wider uppercase">Campus Network</span></div></div><div class="mx-4 p-3 bg-surface-container-low rounded-xl flex items-center justify-between border border-outline-variant/20"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-secondary text-lg">school</span><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Campus</span><span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Delhi Tech Campus</span></div></div><span class="material-symbols-outlined text-outline text-base">expand_more</span></div><nav class="flex flex-col gap-1 px-3" data-active-classes="bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-lg">space_dashboard</span><span>Overview</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="explore" href="#"><span class="material-symbols-outlined text-lg">explore</span><span>Explore Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="my-skills" href="#"><span class="material-symbols-outlined text-lg">psychology</span><span>My Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="matches" href="#"><span class="material-symbols-outlined text-lg">auto_awesome</span><span>Matches</span><span class="ml-auto bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">4 New</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-all bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm" data-path="exchanges" href="#"><span class="material-symbols-outlined text-lg">sync_alt</span><span>My Exchanges</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="messages" href="#"><span class="material-symbols-outlined text-lg">chat_bubble</span><span>Messages</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="calendar" href="#"><span class="material-symbols-outlined text-lg">calendar_today</span><span>Calendar</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="portfolio" href="#"><span class="material-symbols-outlined text-lg">verified_user</span><span>Portfolio</span></a></nav></div><div class="px-3 flex flex-col gap-1 border-t border-outline-variant/30 pt-3"><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-lg">settings</span><span>Settings</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="landing" href="#"><span class="material-symbols-outlined text-lg">logout</span><span>Log Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-8 flex items-center justify-between"><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest rounded-lg border border-outline-variant/40 text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search skills, students, topics..." type="text"/></div></div><div class="flex items-center gap-4"><button class="flex items-center gap-2 bg-secondary text-on-secondary px-3.5 py-2 rounded-lg font-title-lg text-title-lg hover:bg-on-secondary-fixed-variant transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-lg">add</span><span>List a Skill</span></button><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span></button><div class="h-6 w-px bg-outline-variant/40"></div><div class="flex items-center gap-3 pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1Dq_-C9eH1c_BdTHgJBHHDjD3p1e3A8Ts-M4VDx0EXdmTsIAnHE5LE8XBUg0ShZNhWCES00rrfz9vVrLc0aVuLBug7dhFR4AgCUkpmZ7f_RIW4m6ZEGghdfE01n02B2gGBusp8K01-u0aeK-7V93xX3Mks6hg1iW6XtejBELSXFC8oBiAa291hv6PD9PSmlKkuFPW54Gfzd_Z_arC4Ku42G6hKWwh8IxtqiI1N4uy3DMexZYVURbLFg"/><div class="hidden md:flex flex-col text-left"><span class="font-title-lg text-title-lg text-on-surface leading-tight">Aditi Rao</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS '26 • Verified</span></div><span class="material-symbols-outlined text-outline text-base">arrow_drop_down</span></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface px-8 py-6"><div class="flex flex-col w-full">
+<!-- Top Navigation & Header Row -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Academic Semester Fall '24
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">• 1:1 Reciprocal Learning</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">My Skill Exchanges &amp; Schedule</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Track active partnerships, upcoming 1-on-1 sessions, and log completed learning hours.
+      </p>
+</div>
+<!-- Quick Action Button -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-primary-container text-on-primary px-4 py-2.5 rounded-lg font-title-lg text-title-lg shadow-sm hover:opacity-95 transition-all" id="openScheduleModal">
+<span class="material-symbols-outlined text-lg">more_time</span>
+<span>+ Propose New Session Time</span>
+</button>
+</div>
+</div>
+<!-- Status Filter Tabs -->
+<div class="flex items-center justify-between overflow-x-auto pb-4 gap-2 border-b border-transparent">
+<div class="flex items-center gap-2 min-w-max bg-surface-container-low p-1.5 rounded-xl">
+<button class="tab-btn active px-4 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary-container shadow-sm flex items-center gap-1.5 transition-all">
+<span>Active &amp; Upcoming</span>
+<span class="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm">3</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-all">
+<span>Pending Requests</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">2</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-all">
+<span>Completed &amp; Reviewed</span>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">8</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">
+<span>Archived</span>
+</button>
+</div>
+<!-- Filter Meta info -->
+<div class="hidden xl:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm pr-1">
+<span class="material-symbols-outlined text-base text-secondary">verified</span>
+<span>All meetings count towards Campus Credit Portfolio</span>
+</div>
+</div>
+<!-- Main Dual View Layout (60% / 40%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+<!-- LEFT COLUMN: Interactive Session & Exchange Cards (60% ~ 7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Active Exchange 1 (Confirmed & Scheduled) -->
+<article class="relative flex flex-col bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group overflow-hidden">
+<!-- Colored accent glow -->
+<div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-secondary-container/40 blur-2xl pointer-events-none"></div>
+<!-- Card Header: Partner profile + Status Badge -->
+<div class="flex items-start justify-between gap-4 pb-4">
+<div class="flex items-center gap-3.5">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close up student portrait of Rohan Verma, a friendly Indian male design student smiling warmly wearing glasses and a denim overshirt, campus library background with soft natural lighting, collegiate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEVXF8sftjDlg5m1ou8PfOastd06xdSaWQ9dtXK3QZjyhst9TIW7umXv45apUGNrsxb8cqgq1DpAxkfVv3jinZuOQDSNGpBDJY-j-RJz6Kn49ObmtRHIqgaNcBMCRWKx_qjLOjhcl1QX36fnbTff4pP-15eEWsJBHlh64fFDGI8mhpCzkKukkUYlx4zEOBJAMecHXD5Ph2KQZJrYKq1O88KgoAxP68xQkqjXDSyUPQE0hrnv-FT6JYWA"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-secondary">check</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Rohan Verma</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">Design '25</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.95 (14 peer reviews) • DTU UX Club Lead
+              </span>
+</div>
+</div>
+<!-- Status badge Confirmed (Teal) -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">event_available</span>
+<span>Confirmed</span>
+</div>
+</div>
+<!-- Reciprocal Exchange Matrix Banner -->
+<div class="bg-surface-container-low rounded-xl p-4 my-2 flex flex-col md:flex-row items-center justify-between gap-3">
+<!-- You Teach -->
+<div class="flex items-center gap-2.5 w-full md:w-auto">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">school</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">You Teach (30m)</span>
+<span class="font-title-lg text-title-lg text-on-surface">React Hooks &amp; State</span>
+</div>
+</div>
+<!-- Exchange Divider Icon -->
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container text-on-surface-variant rotate-90 md:rotate-0">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+</div>
+<!-- Partner Teaches -->
+<div class="flex items-center gap-2.5 w-full md:w-auto">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">auto_fix_high</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-container">Rohan Teaches (30m)</span>
+<span class="font-title-lg text-title-lg text-on-surface">Figma Variables &amp; Auto Layout</span>
+</div>
+</div>
+</div>
+<!-- Session Schedule & Campus Location Details -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-3">
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-primary-container text-xl">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Session Date &amp; Time</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Today, Thu Oct 24 • 4:30 PM – 5:30 PM</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Starts in ~2 hrs 15 mins</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-secondary text-xl">room</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Campus Spot</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">DTU Library Pod 3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Quiet Study Wing, 2nd Floor</span>
+</div>
+</div>
+</div>
+<!-- Action Controls -->
+<div class="pt-3 flex flex-wrap items-center gap-2.5 justify-between">
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">description</span>
+<span>View Agenda &amp; Notes</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">edit_calendar</span>
+<span>Reschedule</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>Message Rohan</span>
+</button>
+</div>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary font-title-lg text-title-lg hover:bg-on-secondary-fixed-variant transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span>Mark as Completed</span>
+</button>
+</div>
+</article>
+<!-- Active Exchange 2 (Awaiting Time Confirmation) -->
+<article class="relative flex flex-col bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all overflow-hidden">
+<div class="flex items-start justify-between gap-4 pb-4">
+<div class="flex items-center gap-3.5">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Headshot of Kavya Sharma, a female university engineering student wearing an emerald knit sweater, natural campus daylight background, soft bokeh, collegiate focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfSiDoiECHDBwkO6vbs9TYLhU0I8EDmiPxsqJr7cLIqqvfiCLWu6nZ2htWIApUboSWiYijwBO6y3q5qve6cHzqemBdqKwpnUNjKaDQbjuHnRggTHijNlb8ZNAIeiAh8zUVCn6BigpByzUcCl3r47VdcGvS8NcJ4F-nBoIjOJzN-pqsQNWUGj5tYNqmXYLDg9NDN4Qq-Sh3bvwpkcL0u8twWWWapKJ_zXb0GtSgKz5rgy8DszyWxC00Kg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-secondary">check</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Kavya Sharma</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">Electronics '25</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.88 (9 peer reviews) • IEEE Tech Sub-Lead
+              </span>
+</div>
+</div>
+<!-- Pending Confirmation Badge -->
+<div class="flex items-center gap-1 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span>Action Required</span>
+</div>
+</div>
+<!-- Reciprocal Details -->
+<div class="bg-surface-container-low rounded-xl p-4 my-2 flex flex-col md:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 w-full md:w-auto">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">school</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">You Teach</span>
+<span class="font-title-lg text-title-lg text-on-surface">React Basics</span>
+</div>
+</div>
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container text-on-surface-variant rotate-90 md:rotate-0">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+</div>
+<div class="flex items-center gap-2.5 w-full md:w-auto">
+<span class="flex items-center justify-center w-7 h-7 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">database</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-container">Kavya Teaches</span>
+<span class="font-title-lg text-title-lg text-on-surface">SQL &amp; Relational DBs</span>
+</div>
+</div>
+</div>
+<!-- Proposed Time Alert Box -->
+<div class="my-2 p-3.5 rounded-xl bg-surface-container flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container mt-0.5">notification_important</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-title-lg text-title-lg text-on-surface">Time Proposed: Sat Oct 26, 11:00 AM – 12:00 PM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Kavya proposed meeting at <strong class="text-on-surface">Canteen Courtyard Terrace</strong>. Confirm if this fits your schedule.
+            </span>
+</div>
+</div>
+<!-- Action Controls -->
+<div class="pt-3 flex flex-wrap items-center justify-between gap-2.5">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">chat</span>
+<span>Chat with Kavya</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-dim transition-colors">
+              Propose Alternative Time
+            </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-title-lg text-title-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-base">event_available</span>
+<span>Confirm Time</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Completed Exchange Card (Post-session review showcase) -->
+<article class="relative flex flex-col bg-surface-container-lowest rounded-2xl p-6 shadow-sm">
+<div class="flex items-start justify-between gap-4 pb-3">
+<div class="flex items-center gap-3.5">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait photo of Devansh Mehta, a university student in mathematics department with thoughtful expression, glasses, neutral modern university campus corridor backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRYn5k1xrMtHjwG_8ifUrbPq1EPkoZ9i264S6F7Nhc7Pci13Acw3EkoNhTKBQ-ze5Ibicjlj1sKMuxR6VeJrvUlj60E1SJgXn5bgjGLDMJ23Y0vFV9phkgINI_ruNmijWObpvbs_CmxKiNDMVXxDXR_F-corQxDL8aAJSkLuy5d3gdrD2K6OEOmkXs94aRfwq9_voruJSjwUGuxguttWia7JW_0-5CpQZyZNgC9H0Vvsi1f4HLK_I7cA"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Devansh Mehta</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">Math '25</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Linear Algebra Specialist • Delhi Tech Campus</span>
+</div>
+</div>
+<!-- Verified Campus Badge -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+<span>Verified Campus Exchange</span>
+</div>
+</div>
+<!-- Exchange Summary -->
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant py-2 border-b border-transparent">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-on-surface">You taught:</span>
+<span class="bg-secondary-container/40 text-on-secondary-container px-2 py-0.5 rounded font-label-sm text-label-sm">Python for Data</span>
+</div>
+<span class="text-on-surface-variant">↔</span>
+<div class="flex items-center gap-2">
+<span class="font-semibold text-on-surface">Devansh taught:</span>
+<span class="bg-primary-container/10 text-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm">Linear Algebra Foundations</span>
+</div>
+</div>
+<!-- Verified Status Banner -->
+<div class="my-3 py-1.5 px-3 bg-secondary-container/30 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span class="font-label-md text-label-md text-on-secondary-container font-semibold">Completed • 2 Hours Credited to Portfolio</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Logged on Oct 19</span>
+</div>
+<!-- Review Box -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Partner Review</span>
+<div class="flex items-center text-amber-500">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1 text-on-surface font-title-lg text-title-lg">5.0</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+            “Aditi was super patient explaining Python list comprehensions and NumPy matrix slicing. Exchanged 1 hr of linear algebra in return! Highly recommend.”
+          </p>
+</div>
+<!-- Footer link -->
+<div class="pt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mutual rating shared publicly on campus profiles</span>
+<button class="font-label-md text-label-md text-primary-container hover:underline flex items-center gap-1">
+<span>View Certificate Stamp</span>
+<span class="material-symbols-outlined text-base">open_in_new</span>
+</button>
+</div>
+</article>
+</div>
+<!-- RIGHT COLUMN: Campus Exchange Calendar & Session Manager (40% ~ 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Monthly Mini-Calendar Widget: October 2024 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">calendar_month</span>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">October 2024</h2>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Calendar Days Grid -->
+<div class="grid grid-cols-7 gap-1 text-center font-label-sm text-label-sm text-on-surface-variant pb-1">
+<span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+</div>
+<div class="grid grid-cols-7 gap-1.5 text-center font-body-sm text-body-sm">
+<!-- Calendar dates (Month starting on Tuesday for Oct 2024) -->
+<span class="p-2 text-outline-variant">29</span>
+<span class="p-2 text-outline-variant">30</span>
+<span class="p-2 text-on-surface">1</span>
+<span class="p-2 text-on-surface">2</span>
+<span class="p-2 text-on-surface">3</span>
+<span class="p-2 text-on-surface">4</span>
+<span class="p-2 text-on-surface">5</span>
+<span class="p-2 text-on-surface">6</span>
+<span class="p-2 text-on-surface">7</span>
+<span class="p-2 text-on-surface">8</span>
+<span class="p-2 text-on-surface">9</span>
+<span class="p-2 text-on-surface">10</span>
+<span class="p-2 text-on-surface">11</span>
+<span class="p-2 text-on-surface">12</span>
+<span class="p-2 text-on-surface">13</span>
+<span class="p-2 text-on-surface">14</span>
+<span class="p-2 text-on-surface">15</span>
+<span class="p-2 text-on-surface">16</span>
+<span class="p-2 text-on-surface">17</span>
+<span class="p-2 text-on-surface">18</span>
+<!-- Oct 19 Completed -->
+<div class="relative p-2 rounded-lg bg-surface-container text-on-surface font-semibold flex flex-col items-center">
+<span>19</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-0.5"></span>
+</div>
+<span class="p-2 text-on-surface">20</span>
+<span class="p-2 text-on-surface">21</span>
+<span class="p-2 text-on-surface">22</span>
+<span class="p-2 text-on-surface">23</span>
+<!-- Oct 24 TODAY Active -->
+<div class="relative p-2 rounded-lg bg-primary-container text-on-primary font-bold flex flex-col items-center shadow-sm">
+<span>24</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container mt-0.5"></span>
+</div>
+<span class="p-2 text-on-surface">25</span>
+<!-- Oct 26 Proposed -->
+<div class="relative p-2 rounded-lg bg-surface-container-high text-primary-container font-semibold flex flex-col items-center">
+<span>26</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container mt-0.5"></span>
+</div>
+<span class="p-2 text-on-surface">27</span>
+<span class="p-2 text-on-surface">28</span>
+<!-- Oct 29 Confirmed future -->
+<div class="relative p-2 rounded-lg bg-surface-container text-on-surface flex flex-col items-center">
+<span>29</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-0.5"></span>
+</div>
+<span class="p-2 text-on-surface">30</span>
+<span class="p-2 text-on-surface">31</span>
+<span class="p-2 text-outline-variant">1</span>
+<span class="p-2 text-outline-variant">2</span>
+</div>
+<!-- Legend -->
+<div class="flex items-center justify-between pt-2 border-t border-transparent text-label-sm font-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span>Today's Session</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Confirmed</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<span>Proposed</span>
+</div>
+</div>
+</div>
+<!-- Today's Timeline Schedule Card with Countdown Clock -->
+<div class="bg-surface-container-low rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">hourglass_top</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Today's Countdown</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full">Pod 3 Reserved</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Session starts in</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-lg text-headline-lg font-extrabold text-on-surface" id="countdownHours">02</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">hrs</span>
+<span class="font-headline-lg text-headline-lg font-extrabold text-on-surface" id="countdownMins">14</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">min</span>
+<span class="font-headline-lg text-headline-lg font-extrabold text-secondary" id="countdownSecs">42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">sec</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 shadow-sm" title="Open Map to Pod 3">
+<span class="material-symbols-outlined text-xl">near_me</span>
+</button>
+</div>
+<!-- 30/30 Timer Division Preview -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">Part 1: You Teach (30m)</span>
+<span class="text-primary-container font-semibold">Part 2: You Learn (30m)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container flex overflow-hidden">
+<div class="w-1/2 bg-secondary h-full"></div>
+<div class="w-1/2 bg-primary-container h-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center">4:30 PM – 5:00 PM: React • 5:00 PM – 5:30 PM: Figma</span>
+</div>
+</div>
+<!-- Portfolio Hours Progress Widget with SVG Progress Ring -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">military_tech</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Semester Portfolio Progress</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-md">Badge Track</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Inline SVG Progress Ring -->
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-24 h-24 -rotate-90 transform" viewbox="0 0 100 100">
+<circle class="text-surface-container fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary-container fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface leading-none">75%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tier 2</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-extrabold text-on-surface">14.5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">/ 20.0 hours</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              14.5 hours exchanged this semester — 75% toward <strong class="text-on-surface">Campus Peer Mentor Badge</strong>.
+            </p>
+</div>
+</div>
+<!-- Small metric pills -->
+<div class="grid grid-cols-2 gap-2 pt-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Teaching Logged</span>
+<span class="font-title-lg text-title-lg font-bold text-secondary">7.5 hrs</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Learning Received</span>
+<span class="font-title-lg text-title-lg font-bold text-primary-container">7.0 hrs</span>
+</div>
+</div>
+</div>
+<!-- Campus Format & Safety Guidelines Checklist Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Exchange Format &amp; Safety Guidelines</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Campus-verified exchanges uphold academic integrity and mutual respect.
+        </p>
+<ul class="flex flex-col gap-3 pt-1">
+<li class="flex items-start gap-3">
+<div class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm mt-0.5 flex-shrink-0">
+              1
+            </div>
+<span class="font-body-sm text-body-sm text-on-surface">
+<strong>Meet in designated campus zones</strong> (Library discussion pods, cafeteria lounges, or open innovation labs).
+            </span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm mt-0.5 flex-shrink-0">
+              2
+            </div>
+<span class="font-body-sm text-body-sm text-on-surface">
+<strong>Agree on clear split goals:</strong> Dedicate 30 mins to teach and 30 mins to learn to maintain perfect parity.
+            </span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm mt-0.5 flex-shrink-0">
+              3
+            </div>
+<span class="font-body-sm text-body-sm text-on-surface">
+<strong>Both peers mark complete:</strong> Tap 'Mark as Completed' right after the session to instantly credit verified portfolio hours.
+            </span>
+</li>
+</ul>
+<div class="pt-2">
+<a class="font-label-sm text-label-sm text-primary-container hover:underline flex items-center gap-1 font-semibold" href="#">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span>Read Campus Community Trust Agreement</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Propose Session Modal (Hidden by default, triggered via JS) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-sm hidden transition-opacity" id="scheduleModal">
+<div class="bg-surface-container-lowest rounded-2xl w-full max-w-lg p-6 shadow-xl flex flex-col gap-4 m-4 relative animate-in fade-in zoom-in-95">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">more_time</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Propose New Exchange Session</h3>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" id="closeScheduleModal">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 font-body-sm text-body-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Select Peer Match</label>
+<select class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface border-none focus:ring-2 focus:ring-primary-container outline-none">
+<option>Rohan Verma • React State ⇄ Figma Layout</option>
+<option>Kavya Sharma • React Basics ⇄ SQL</option>
+<option>Priya Sen • UI Prototyping ⇄ Flutter Intro</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Preferred Date</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface border-none focus:ring-2 focus:ring-primary-container outline-none" type="date" value="2024-10-28"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Preferred Time</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface border-none focus:ring-2 focus:ring-primary-container outline-none" type="time" value="16:00"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Campus Meeting Spot</label>
+<select class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface border-none focus:ring-2 focus:ring-primary-container outline-none">
+<option>DTU Central Library • Discussion Pod 2</option>
+<option>Student Activity Center • Study Booth 5</option>
+<option>Open Cafeteria North Courtyard</option>
+<option>Google Meet (Online Backup)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Session Objective / Topics (Optional)</label>
+<textarea class="p-3 rounded-lg bg-surface-container-low text-on-surface border-none focus:ring-2 focus:ring-primary-container outline-none resize-none" placeholder="e.g. Let's cover Figma components in first 30m, then useEffect hooks" rows="2"></textarea>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2 border-t border-surface-container">
+<button class="px-4 py-2 rounded-lg font-title-lg text-title-lg text-on-surface-variant hover:bg-surface-container" id="cancelScheduleModal">
+          Cancel
+        </button>
+<button class="px-5 py-2 rounded-lg bg-primary-container text-on-primary font-title-lg text-title-lg hover:opacity-90 shadow-sm" id="submitScheduleModal">
+          Send Proposal
+        </button>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Logic -->
+<script>
+    // Live countdown simulation
+    (function () {
+      let seconds = 42;
+      let minutes = 14;
+      let hours = 2;
+
+      const secEl = document.getElementById('countdownSecs');
+      const minEl = document.getElementById('countdownMins');
+      const hrEl = document.getElementById('countdownHours');
+
+      setInterval(function () {
+        if (seconds > 0) {
+          seconds--;
+        } else {
+          seconds = 59;
+          if (minutes > 0) {
+            minutes--;
+          } else {
+            minutes = 59;
+            if (hours > 0) hours--;
+          }
+        }
+        if (secEl) secEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+        if (minEl) minEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+        if (hrEl) hrEl.innerText = hours < 10 ? '0' + hours : hours;
+      }, 1000);
+
+      // Tabs switching visual state
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+        });
+      });
+
+      // Simple Modal Trigger
+      const modal = document.getElementById('scheduleModal');
+      const openBtn = document.getElementById('openScheduleModal');
+      const closeBtn = document.getElementById('closeScheduleModal');
+      const cancelBtn = document.getElementById('cancelScheduleModal');
+      const submitBtn = document.getElementById('submitScheduleModal');
+
+      const toggleModal = (show) => {
+        if (modal) {
+          if (show) modal.classList.remove('hidden');
+          else modal.classList.add('hidden');
+        }
+      };
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleModal(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleModal(false));
+      if (cancelBtn) cancelBtn.addEventListener('click', () => toggleModal(false));
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          toggleModal(false);
+          alert('Session proposal sent to peer! You will get notified once they confirm.');
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

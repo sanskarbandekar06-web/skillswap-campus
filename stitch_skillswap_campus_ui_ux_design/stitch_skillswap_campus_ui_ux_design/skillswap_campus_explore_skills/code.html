@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#c3c0ff","on-tertiary-container":"#ffd2b1","on-tertiary-fixed":"#2f1500","tertiary-container":"#934e00","on-secondary-fixed-variant":"#005049","on-tertiary":"#ffffff","surface-container-high":"#dce9ff","on-error":"#ffffff","outline":"#777587","on-primary-container":"#dad7ff","tertiary-fixed":"#ffdcc3","surface-container":"#e5eeff","on-primary-fixed":"#0f0069","inverse-surface":"#213145","outline-variant":"#c7c4d8","tertiary":"#703a00","secondary-fixed":"#89f5e7","secondary-fixed-dim":"#6bd8cb","surface-container-highest":"#d3e4fe","error-container":"#ffdad6","inverse-on-surface":"#eaf1ff","surface":"#f8f9ff","surface-container-lowest":"#ffffff","surface-variant":"#d3e4fe","on-secondary":"#ffffff","secondary":"#006a61","primary-fixed":"#e2dfff","on-primary-fixed-variant":"#3323cc","secondary-container":"#86f2e4","inverse-primary":"#c3c0ff","surface-dim":"#cbdbf5","on-primary":"#ffffff","primary-container":"#4f46e5","surface-tint":"#4d44e3","on-error-container":"#93000a","on-secondary-fixed":"#00201d","tertiary-fixed-dim":"#ffb77d","on-surface":"#0b1c30","surface-container-low":"#eff4ff","surface-bright":"#f8f9ff","primary":"#3525cd","background":"#f8f9ff","on-tertiary-fixed-variant":"#6e3900","on-background":"#0b1c30","on-surface-variant":"#464555","on-secondary-container":"#006f66","error":"#ba1a1a"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-sm":"1rem","space-lg":"1.5rem","space-xl":"2.5rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","space-md":"1rem",gutter:"1.5rem","margin-sm":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"title-lg":["17px",{lineHeight:"24px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between py-5"><div class="flex flex-col gap-6"><div class="px-6 flex items-center gap-3"><img alt="SkillSwap Campus Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UKUBKIzmhv_cynJlJUZXMcb6TXW4x0DsDc3vu_CPe-uCZ107_p2Tt9jsUeinE83jvhsBlN2g4TjNRxLGDjV94u_tbzw5Xf6d0AByiYkmL8OxW_-YXi6OUWjiJnL3iUqqTfK5tdxsvnappHa_81Zl_eavkXmjVDTzrg-6B-67emM5bDKU4QCuQWDCB6OwjVoFrNbNbfIRePzjAu9K1UB1dJFtX3V1mhOGDsyYDoFy7Y_U0Cf4RuWakyl4Pk"/><div class="flex flex-col"><span class="font-title-lg text-title-lg text-on-surface leading-tight">SkillSwap</span><span class="font-label-sm text-label-sm text-primary-container tracking-wider uppercase">Campus Network</span></div></div><div class="mx-4 p-3 bg-surface-container-low rounded-xl flex items-center justify-between border border-outline-variant/20"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-secondary text-lg">school</span><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Campus</span><span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Delhi Tech Campus</span></div></div><span class="material-symbols-outlined text-outline text-base">expand_more</span></div><nav class="flex flex-col gap-1 px-3" data-active-classes="bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-lg">space_dashboard</span><span>Overview</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-all bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm" data-path="explore" href="#"><span class="material-symbols-outlined text-lg">explore</span><span>Explore Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="my-skills" href="#"><span class="material-symbols-outlined text-lg">psychology</span><span>My Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="matches" href="#"><span class="material-symbols-outlined text-lg">auto_awesome</span><span>Matches</span><span class="ml-auto bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">4 New</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="exchanges" href="#"><span class="material-symbols-outlined text-lg">sync_alt</span><span>My Exchanges</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="messages" href="#"><span class="material-symbols-outlined text-lg">chat_bubble</span><span>Messages</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="calendar" href="#"><span class="material-symbols-outlined text-lg">calendar_today</span><span>Calendar</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="portfolio" href="#"><span class="material-symbols-outlined text-lg">verified_user</span><span>Portfolio</span></a></nav></div><div class="px-3 flex flex-col gap-1 border-t border-outline-variant/30 pt-3"><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-lg">settings</span><span>Settings</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="landing" href="#"><span class="material-symbols-outlined text-lg">logout</span><span>Log Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-8 flex items-center justify-between"><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest rounded-lg border border-outline-variant/40 text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search skills, students, topics..." type="text"/></div></div><div class="flex items-center gap-4"><button class="flex items-center gap-2 bg-secondary text-on-secondary px-3.5 py-2 rounded-lg font-title-lg text-title-lg hover:bg-on-secondary-fixed-variant transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-lg">add</span><span>List a Skill</span></button><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span></button><div class="h-6 w-px bg-outline-variant/40"></div><div class="flex items-center gap-3 pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1Dq_-C9eH1c_BdTHgJBHHDjD3p1e3A8Ts-M4VDx0EXdmTsIAnHE5LE8XBUg0ShZNhWCES00rrfz9vVrLc0aVuLBug7dhFR4AgCUkpmZ7f_RIW4m6ZEGghdfE01n02B2gGBusp8K01-u0aeK-7V93xX3Mks6hg1iW6XtejBELSXFC8oBiAa291hv6PD9PSmlKkuFPW54Gfzd_Z_arC4Ku42G6hKWwh8IxtqiI1N4uy3DMexZYVURbLFg"/><div class="hidden md:flex flex-col text-left"><span class="font-title-lg text-title-lg text-on-surface leading-tight">Aditi Rao</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS '26 • Verified</span></div><span class="material-symbols-outlined text-outline text-base">arrow_drop_down</span></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface px-8 py-6"><div class="flex flex-col w-full">
+<!-- Discover & Filter Control Deck -->
+<div class="flex flex-col gap-5 mb-8">
+<!-- Top Action / Context Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Peer Knowledge Market
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Delhi NCR Hub</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">Explore Skill Exchanges</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Match directly with verified campus peers to trade crafts, code, and creative skills. Pure 1-on-1 reciprocal barter—no fees, zero currency.
+        </p>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex items-center gap-3 self-start md:self-auto">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-title-lg text-title-lg transition-colors shadow-sm" onclick="openRequestSkillModal()" type="button">
+<span class="material-symbols-outlined text-lg text-primary">add_circle</span>
+<span>Post Skill Request</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-on-primary-fixed-variant transition-colors shadow-sm font-title-lg text-title-lg" type="button">
+<span class="material-symbols-outlined text-lg">tune</span>
+<span>Saved Matches</span>
+<span class="ml-1 px-1.5 py-0.2 bg-on-primary/20 rounded-md text-label-sm font-label-sm">3</span>
+</button>
+</div>
+</div>
+<!-- Omnisearch Bar with Integrated Campus Quick-Select -->
+<div class="p-2 bg-surface-container-lowest rounded-2xl shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center gap-2">
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-xl pointer-events-none">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="skillOmnisearch" placeholder="Search by skill, topic, software (e.g., Figma, React, Blender), or student name..." type="text"/>
+<kbd class="hidden sm:inline-flex items-center gap-1 px-2 py-1 mr-3 text-label-sm font-label-sm text-outline-variant bg-surface-container rounded-md">
+<abbr class="no-underline">⌘</abbr>K
+        </kbd>
+</div>
+<div class="hidden lg:block w-px h-8 bg-surface-container"></div>
+<!-- Campus Quick Select Dropdown -->
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-secondary text-base">location_on</span>
+<select class="bg-transparent font-title-lg text-title-lg text-on-surface focus:outline-none cursor-pointer pr-4 py-1.5">
+<option selected="">Delhi Tech Campus (DTU)</option>
+<option>All Delhi NCR Campuses (IITD, NSUT, IIITD)</option>
+<option>National Remote Exchanges</option>
+</select>
+</div>
+<button class="h-11 px-6 rounded-xl bg-primary-container text-on-primary font-title-lg text-title-lg hover:opacity-95 transition-all flex items-center justify-center gap-2" type="button">
+<span>Find Swaps</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Multi-Filter Matrix -->
+<div class="flex flex-col gap-3">
+<!-- Category Chips Scroll Track -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-nowrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-1">Categories:</span>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary shadow-sm" type="button">All Categories</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">UI/UX Design</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Programming &amp; Dev</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Video &amp; Motion</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Public Speaking &amp; Case Prep</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Languages</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container transition-colors" type="button">Data Science &amp; AI</button>
+</div>
+<!-- Secondary Filter Row -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Proficiency Dropdown -->
+<div class="relative">
+<select class="appearance-none h-9 pl-3.5 pr-8 rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface hover:bg-surface-container cursor-pointer focus:outline-none shadow-sm">
+<option>Proficiency: Any</option>
+<option>Beginner Friendly</option>
+<option>Intermediate</option>
+<option>Advanced / Portfolio Ready</option>
+</select>
+<span class="material-symbols-outlined text-outline text-base absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+<!-- Format Dropdown -->
+<div class="relative">
+<select class="appearance-none h-9 pl-3.5 pr-8 rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface hover:bg-surface-container cursor-pointer focus:outline-none shadow-sm">
+<option>Format: All (In-Person &amp; Online)</option>
+<option>Campus In-Person Only</option>
+<option>Google Meet / Remote Only</option>
+</select>
+<span class="material-symbols-outlined text-outline text-base absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+<!-- Availability Dropdown -->
+<div class="relative">
+<select class="appearance-none h-9 pl-3.5 pr-8 rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface hover:bg-surface-container cursor-pointer focus:outline-none shadow-sm">
+<option>Availability: Flexible</option>
+<option>Weekday Evenings</option>
+<option>Weekends (Sat-Sun)</option>
+<option>Morning Study Sessions</option>
+</select>
+<span class="material-symbols-outlined text-outline text-base absolute right-2.5 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Sorting selector -->
+<div class="flex items-center gap-2 ml-auto">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Sort by:</span>
+<div class="relative">
+<select class="appearance-none h-9 pl-3 pr-8 rounded-lg bg-surface-container-lowest font-title-lg text-title-lg text-on-surface hover:bg-surface-container cursor-pointer focus:outline-none shadow-sm">
+<option>Most Relevant</option>
+<option>Recently Listed</option>
+<option>Highest Rated Peers</option>
+<option>Most Reciprocal Matches</option>
+</select>
+<span class="material-symbols-outlined text-outline text-base absolute right-2 top-2.5 pointer-events-none">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Active Filter Badges Bar -->
+<div class="flex items-center gap-2 pt-1 flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Active filters:</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-body-sm text-body-sm">
+          Campus: Delhi Tech Campus (DTU)
+          <button class="material-symbols-outlined text-sm hover:text-error" type="button">close</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-body-sm text-body-sm">
+          Status: Verified Students Only
+          <button class="material-symbols-outlined text-sm hover:text-error" type="button">close</button>
+</span>
+<button class="font-label-md text-label-md text-primary hover:underline ml-2" type="button">Clear all filters</button>
+</div>
+</div>
+</div>
+<!-- Peer Skill Marketplace: 3-Column Card Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+<!-- Card 1: Rohan Verma -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<!-- Student Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close-up portrait of Rohan Verma, an Indian male university design student wearing glasses and a minimalist charcoal sweater in a bright architectural campus studio with soft natural window lighting, confident and friendly expression, authentic collegiate vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWwmf_OS5We0CybQd9tkgQxbn8Gwgwq48sXO6m42XY1UZTKMVzbyNcpSVDBPZwPO2fxubM1wrYeDeY61o5ePD1kSHI348RemY-jx3hmYgDsBBZB017itLeQjrchuovgPBT6Y4CNQcs7kL5el83d-NVGlOoSirqeO8_3j6VeqfoygJftARKhddy83bwT7cAxbz46QaTMLAxlBUGRdVpCrvHtl95BNxdLOZqGlTy2dfbBIrYlbv4wD_SQ"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest" title="Verified Campus Student">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Rohan Verma</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Design '25 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">4.9</span>
+<span class="font-label-sm text-label-sm text-outline">(18)</span>
+</div>
+</div>
+<!-- Exchange Pair Split View -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching Module -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Advanced Level</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">UI/UX Design &amp; Design Systems</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Figma Variables</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Design Tokens</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Wireframing</span>
+</div>
+</div>
+<!-- Wants Module -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Beginner / Intermediate</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">React &amp; Frontend Dev</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Looking for a coding partner to turn Figma prototypes into clean functional React Tailwind components.
+            </p>
+</div>
+</div>
+<!-- Format & Schedule Metadata -->
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<span>Campus Library (DTU) or Google Meet</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Weekday Evenings • 4:00 PM – 7:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Action Row -->
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Rohan Verma', 'UI/UX Design &amp; Design Systems', 'React &amp; Frontend Dev')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" title="View Student Profile &amp; Work" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Priya Nair -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Headshot of Priya Nair, a South Asian female media student wearing casual chic headphone necklace and denim jacket in a vibrant campus commons area, cheerful and approachable smile, warm aesthetic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYiQ6NVmLSAgrfMi-Ui2_c4P-tjaqzJbK08nYD-r6BJxmGTsTPSubPKLBtT7adHLbI-0SPLhX_oN2s2TWC9O-MNzGSEN3bQIJYmBd632R9Kv0rfCCsNXfbwg8MMKa4eYDDEXFI6kzYVrlJ99l99EUJP0LbA4CxaJ5q74pNVF_wG_piU2tPlVcmSjbcERRgBtwjjzmswXVr-N4B96vRm8Smx-WLA1x4t59DQWP-kIln7tvfJgsNp--Dw"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest" title="Verified Campus Student">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Priya Nair</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Media &amp; Comm '26 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">5.0</span>
+<span class="font-label-sm text-label-sm text-outline">(12)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Advanced Master</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Video Editing &amp; Motion FX</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Premiere Pro</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">After Effects</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Sound Design</span>
+</div>
+</div>
+<!-- Wants -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Beginner Friendly</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Python for Data Automation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Want to learn basic scripting to automate research scraping and reorganize large sets of multimedia footage.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">devices</span>
+<span>Online 1-on-1 (Discord / Zoom)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Flexible Weekend Hours (Sat &amp; Sun)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Priya Nair', 'Video Editing &amp; Motion FX', 'Python for Automation')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Vikram Sen -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Vikram Sen, a young male engineering student in an open workshop lab with 3D printers and engineering prototypes in the soft blurred background, looking enthusiastically forward, clear crisp lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3sKSGn1Toob9sqb-bQ_oSjIQku6giZkwv0bpZa6T4L5at_ku4jIZ3f7GuYYtOg7KbUEiZ_a669EHLYyfWIIQxjzK6maOyRWnMSPbFjIHd11DsiePz8aj6ltxOB8wrj5a-IMG_aN5aZDj1vir8Bj6Se6ktP1elqQF71_U2-B-0VuAQrZEMTfO1G1KUkXMHqrYn0CGekZYfrBmNSp_ZXj610Y9LY0BW1ADanovEx8tQl7nNbu5keoEsLg"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Vikram Sen</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mechanical '25 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">4.8</span>
+<span class="font-label-sm text-label-sm text-outline">(9)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Intermediate</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">3D CAD Modeling &amp; Blender</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">SolidWorks</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Mesh topology</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Rendering</span>
+</div>
+</div>
+<!-- Wants -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Intermediate</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Case Interviews &amp; Speaking</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Preparing for campus consulting placements and need help refining structured frameworks and presentation delivery.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">engineering</span>
+<span>DTU Makerspace / In-person Hub</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Tue &amp; Thu Afternoons (3:00 - 5:30 PM)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Vikram Sen', '3D CAD Modeling &amp; Blender', 'Case Interviews &amp; Public Speaking')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Ananya Das -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Modern studio headshot of Ananya Das, an Indian computer science student wearing smart glasses and an indigo campus hoodie, modern academic vibe with subtle blue accent lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdNjSBcqDfk7GK0aq32tdl-Nhn-Pou-zS8Z97c_AeJmZrcExVSAMtBgnWAuFglyvTiRqct7F7A-dDt1HZuRS5NlRH9XImNVrnoCNyexP4hdGbjry9BuZvs3GJWbqcS_01oomQC7rKU9tvHBXIQLtIsaDfPVjw8JGMuW3sVLaw-FpJR2xdIKSFOwzNIqNwUrda2KRJZRNkyeRHuLyoscMbdTIOlyVhQKQRpurG68AECLWFOqKUqaJ8wzg"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Ananya Das</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Computer Science '27 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">4.9</span>
+<span class="font-label-sm text-label-sm text-outline">(24)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Advanced / Comp.</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Data Structures &amp; Java Algos</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Dynamic Prog</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Trees &amp; Graphs</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">LeetCode Prep</span>
+</div>
+</div>
+<!-- Wants -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Creative Design</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Graphic Design &amp; Poster Art</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Organizing our university annual hackathon and seeking custom poster illustrations and banner visuals.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+<span>CS Dept Lab 3 or Google Meet</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Mon, Wed, Fri • 6:00 PM – 8:00 PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Ananya Das', 'Data Structures &amp; Java Algos', 'Graphic Design &amp; Poster Art')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 5: Sameer Khan -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Sameer Khan, a university humanities student holding a notebook in an outdoor sunlit college courtyard, stylish green jacket, natural smile, crisp natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvFOtZh7oLnb0hOG2vqxk33zxV1K4ipe3ztNcPCK85vqPwzEiNQtbY7LBEuV0W0O0YnaRu6w196IRMQPLFds28rE7MXKaGqzRG2qgoq10Nt15FXAdT3CFkffmF3j0xG5wL1YBwHI8rAbEprCZnRlXmu8-JjPkMOPJWSPfwheEwjko-fJPmzpQjeQxbIGWdHNyovDx2xTJ5jzc1yjshRe2hEx8MXpawVfK7GK2k-vybOD9gWlGpLV6QPA"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Sameer Khan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Humanities '25 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">4.9</span>
+<span class="font-label-sm text-label-sm text-outline">(15)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">A1 / A2 Level</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">German Conversational &amp; Grammar</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Pronunciation</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Goethe Prep</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Daily Vocabulary</span>
+</div>
+</div>
+<!-- Wants -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Beginner Baseline</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Intro to Web Dev &amp; HTML/CSS</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Looking to build my personal writing portfolio website from scratch using simple HTML, CSS, and basic JavaScript.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">local_cafe</span>
+<span>Student Center Cafe or Zoom</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Saturday Mornings (10:00 AM – 1:00 PM)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Sameer Khan', 'German Conversational &amp; Grammar', 'Intro to Web Dev (HTML/CSS)')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 6: Neha Joshi -->
+<div class="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group relative">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Editorial portrait of Neha Joshi, an Indian engineering female student in a campus modern library setting with glass partitions, soft clean lighting, confident analytical demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBVEYqJmbpcVYR0uyniRMeRrrQfAkG2s1kzmO8n_y_HX18azmsyZYVGdjmF4fKxfHK_tlNHup3pmjnSJuXLnuZ5I_9P9hX0ouzRYNNFtfwGVOxneDHomFhy0VQSVkgmSrrbI4pX8FBNvXdinLDdatDKAV7dYFx5mwWvDH-ECoH1Ye2WVuBVbSlL4BZn7P4RbpWG6RyeED5asW0L0IPwuqZziGiA_V1Fhwp7AL0Km2D3r1Hn1Zrg1XaKw"/>
+<span class="absolute -bottom-0.5 -right-0.5 bg-secondary text-on-secondary rounded-full p-0.5 flex items-center justify-center ring-2 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">verified</span>
+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Neha Joshi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Information Tech '26 • DTU</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">5.0</span>
+<span class="font-label-sm text-label-sm text-outline">(11)</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Teaching -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> Can Teach
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Expert Writer</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">Tech Blog Writing &amp; Docs</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">API Docs</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Developer Relations</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">Markdown / Git</span>
+</div>
+</div>
+<!-- Wants -->
+<div class="p-3 rounded-xl bg-primary-fixed/30 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-bold uppercase">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> Wants in Return
+              </span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Intermediate</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface font-semibold pt-0.5">UI Prototyping in Figma</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Want hands-on guidance constructing wireframes, component variants, and interactive micro-animations.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">devices</span>
+<span>Online 1-on-1 Sessions</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-outline">schedule</span>
+<span>Weekday Evenings • 8:00 PM – 10:00 PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-5 mt-4">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-1.5 shadow-sm" onclick="openProposalDrawer('Neha Joshi', 'Tech Blog Writing &amp; Docs', 'UI Prototyping in Figma')" type="button">
+<span class="material-symbols-outlined text-base">sync_alt</span>
+<span>Request Exchange</span>
+</button>
+<button class="p-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination, Stats & Community Banner -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">
+<span class="font-body-md text-body-md text-on-surface-variant">
+        Showing <strong class="text-on-surface">1–6</strong> of <strong class="text-on-surface">48</strong> active student skill listings on Delhi Tech Campus
+      </span>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-xl shadow-sm">
+<button class="w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center font-title-lg text-title-lg bg-primary-container text-on-primary" type="button">1</button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center font-title-lg text-title-lg text-on-surface hover:bg-surface-container transition-colors" type="button">2</button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center font-title-lg text-title-lg text-on-surface hover:bg-surface-container transition-colors" type="button">3</button>
+<span class="px-2 text-outline font-title-lg text-title-lg">…</span>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center font-title-lg text-title-lg text-on-surface hover:bg-surface-container transition-colors" type="button">8</button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Invitation Banner: Campus Skill Wanted Board -->
+<div class="p-6 rounded-2xl bg-gradient-to-r from-primary-fixed/40 via-surface-container to-secondary-fixed/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Can't find the exact skill or topic you need?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Broadcast a wanted post to 3,400+ verified peers at Delhi Tech Campus. Swappers will notify you directly when they can help.
+          </p>
+</div>
+</div>
+<button class="px-5 py-3 rounded-xl bg-on-surface text-surface font-title-lg text-title-lg hover:opacity-90 transition-all text-nowrap shadow-sm" onclick="openRequestSkillModal()" type="button">
+        Post Campus Request
+      </button>
+</div>
+</div>
+<!-- Interactive Side Drawer: Skill Exchange Quick Proposal -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="proposalDrawerScrim" onclick="closeProposalDrawer()"></div>
+<aside class="fixed top-0 right-0 bottom-0 w-full max-w-lg bg-surface-container-lowest shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto" id="proposalDrawer">
+<!-- Header -->
+<div class="p-6 border-b border-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">sync_alt</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Propose Skill Swap</h2>
+</div>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" onclick="closeProposalDrawer()" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        Send a reciprocal swap proposal. Once accepted, a private campus chat and shared calendar schedule will unlock.
+      </p>
+</div>
+<!-- Drawer Body -->
+<div class="p-6 flex flex-col gap-6 flex-1">
+<!-- Target Peer Summary Box -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Avatar portrait of the recipient peer on Delhi Tech Campus, warm natural expression with student verification mark." id="drawerPeerAvatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPnJERW5KIDpqm_QLy3Y3Vg12RRf3W30ZDOhiksKZdCf4yqxbmL8ew62DtiodyBlZUl8LVXAU-RgN1uvjsOiv5920G_zwYxbB8D6mK0P1UO09suJnqPIO2iFx9gYFQdSfkkIZjFethY64U4ptLRePh6_C67bt8AlD_V5QBjX4wVbFVpP-lfMjUxGqQqafZF6mWbeCWaM--xQz3Qg3q4IIm7wOlWOrBIiG-F8W0CXjtr8FL5AuVMp6wbw"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Exchanging with</span>
+<span class="font-title-lg text-title-lg text-on-surface font-bold" id="drawerPeerName">Rohan Verma</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2">
+<div class="p-2 rounded-lg bg-surface-container-lowest flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">They Teach</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface truncate" id="drawerTargetTeach">UI/UX Design</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase">They Want</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface truncate" id="drawerTargetWant">React / Frontend Dev</span>
+</div>
+</div>
+</div>
+<!-- Step 1: Select What You Offer -->
+<div class="flex flex-col gap-2">
+<label class="font-title-lg text-title-lg text-on-surface font-semibold flex items-center justify-between">
+<span>1. Select what you will teach in return</span>
+<span class="font-label-sm text-label-sm text-primary font-normal">From your profile</span>
+</label>
+<div class="flex flex-col gap-2">
+<!-- Skill Option 1 (Selected) -->
+<label class="flex items-start gap-3 p-3.5 rounded-xl bg-surface-container cursor-pointer transition-colors relative">
+<input checked="" class="mt-1 text-primary focus:ring-primary" name="offered_skill" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">React &amp; Tailwind Web Development</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Intermediate • Built 4 campus web apps &amp; portfolios</span>
+</div>
+<span class="ml-auto font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container self-center">
+              Direct Match
+            </span>
+</label>
+<!-- Skill Option 2 -->
+<label class="flex items-start gap-3 p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors relative">
+<input class="mt-1 text-primary focus:ring-primary" name="offered_skill" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Python Scripting &amp; Data Scraping</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Advanced • BeautifulSoup, Pandas &amp; APIs</span>
+</div>
+</label>
+<!-- Skill Option 3 (Custom offer) -->
+<button class="flex items-center justify-center gap-1.5 p-3 rounded-xl bg-surface text-on-surface hover:bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Offer a different skill not yet on profile</span>
+</button>
+</div>
+</div>
+<!-- Step 2: Preferred Format & Time Commitment -->
+<div class="flex flex-col gap-2">
+<label class="font-title-lg text-title-lg text-on-surface font-semibold">2. Preferred meeting format &amp; pace</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="p-3 rounded-xl bg-surface-container cursor-pointer flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">In-Person</span>
+<input checked="" class="text-primary" name="format_pref" type="radio"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campus Library / DTU Hub</span>
+</label>
+<label class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Online 1-on-1</span>
+<input class="text-primary" name="format_pref" type="radio"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Google Meet video session</span>
+</label>
+</div>
+</div>
+<!-- Step 3: Introductory Note -->
+<div class="flex flex-col gap-2">
+<label class="font-title-lg text-title-lg text-on-surface font-semibold" for="proposalMessage">3. Quick introduction &amp; availability</label>
+<textarea class="w-full p-3 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-none" id="proposalMessage" placeholder="Hey! Saw you want to learn React. I have built several projects and would love to exchange 2 hrs/week for UI auto-layout feedback..." rows="3"></textarea>
+</div>
+<!-- Trust & Philosophy Notice -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-xl mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">100% Free Campus Exchange</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            SkillSwap is strictly peer-to-peer. Zero money changes hands. Both students agree to teach an equal amount of hours.
+          </p>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-6 bg-surface-container-low flex items-center gap-3">
+<button class="flex-1 py-3 px-4 rounded-xl bg-surface-container text-on-surface font-title-lg text-title-lg hover:bg-surface-container-high transition-colors" onclick="closeProposalDrawer()" type="button">
+        Cancel
+      </button>
+<button class="flex-1 py-3 px-4 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-2" onclick="submitProposal()" type="button">
+<span>Send Proposal</span>
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+</div>
+</aside>
+<!-- Interactive Modal: Post a Skill Request to Campus Board -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-200 opacity-0 pointer-events-none flex items-center justify-center p-4" id="requestModalScrim">
+<div class="w-full max-w-xl bg-surface-container-lowest rounded-2xl shadow-2xl p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="p-2 bg-secondary-container text-on-secondary-container rounded-xl material-symbols-outlined text-xl">post_add</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Post a Skill Request</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Broadcast what you wish to learn to all Delhi Tech Campus students.</p>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container" onclick="closeRequestSkillModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Skill or Topic You Want to Learn</label>
+<input class="w-full h-11 px-3.5 mt-1 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="e.g. Next.js 14, Japanese N5, Guitar Fingerpicking..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Target Proficiency</label>
+<select class="w-full h-11 px-3 mt-1 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none">
+<option>Beginner (Zero to hero)</option>
+<option>Intermediate</option>
+<option>Advanced project review</option>
+</select>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface uppercase font-bold">What Can You Offer in Trade?</label>
+<select class="w-full h-11 px-3 mt-1 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none">
+<option>React &amp; Tailwind Dev</option>
+<option>Python Data Automation</option>
+<option>Open to negotiation</option>
+</select>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Goal &amp; Preferred Cadence</label>
+<textarea class="w-full p-3 mt-1 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary resize-none" placeholder="Describe what you are trying to accomplish (e.g. semester project, exam prep) and when you are free..." rows="3"></textarea>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-title-lg text-title-lg hover:bg-surface-container-high transition-colors" onclick="closeRequestSkillModal()" type="button">
+          Cancel
+        </button>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm" onclick="closeRequestSkillModal(); alert('Skill request published to Delhi Tech Campus bulletin!');" type="button">
+          Publish to Board
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Template -->
+<div class="fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 z-50 transform translate-y-24 opacity-0 transition-all duration-300" id="actionToast">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-title-lg text-title-lg" id="toastMessage">Swap proposal sent successfully!</span>
+</div>
+</div>
+<script>
+  function openProposalDrawer(peerName, teachSkill, wantSkill) {
+    const drawer = document.getElementById('proposalDrawer');
+    const scrim = document.getElementById('proposalDrawerScrim');
+    
+    document.getElementById('drawerPeerName').innerText = peerName;
+    document.getElementById('drawerTargetTeach').innerText = teachSkill;
+    document.getElementById('drawerTargetWant').innerText = wantSkill;
+    
+    scrim.classList.remove('opacity-0', 'pointer-events-none');
+    scrim.classList.add('opacity-100');
+    drawer.classList.remove('translate-x-full');
+  }
+
+  function closeProposalDrawer() {
+    const drawer = document.getElementById('proposalDrawer');
+    const scrim = document.getElementById('proposalDrawerScrim');
+    
+    scrim.classList.add('opacity-0', 'pointer-events-none');
+    scrim.classList.remove('opacity-100');
+    drawer.classList.add('translate-x-full');
+  }
+
+  function submitProposal() {
+    closeProposalDrawer();
+    showToast("Swap proposal submitted! You will be notified when they accept.");
+  }
+
+  function openRequestSkillModal() {
+    const modal = document.getElementById('requestModalScrim');
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+  }
+
+  function closeRequestSkillModal() {
+    const modal = document.getElementById('requestModalScrim');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('actionToast');
+    const toastMsg = document.getElementById('toastMessage');
+    toastMsg.innerText = message;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 4000);
+  }
+</script></main></div></body></html>

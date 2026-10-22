@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#c3c0ff","on-tertiary-container":"#ffd2b1","on-tertiary-fixed":"#2f1500","tertiary-container":"#934e00","on-secondary-fixed-variant":"#005049","on-tertiary":"#ffffff","surface-container-high":"#dce9ff","on-error":"#ffffff","outline":"#777587","on-primary-container":"#dad7ff","tertiary-fixed":"#ffdcc3","surface-container":"#e5eeff","on-primary-fixed":"#0f0069","inverse-surface":"#213145","outline-variant":"#c7c4d8","tertiary":"#703a00","secondary-fixed":"#89f5e7","secondary-fixed-dim":"#6bd8cb","surface-container-highest":"#d3e4fe","error-container":"#ffdad6","inverse-on-surface":"#eaf1ff","surface":"#f8f9ff","surface-container-lowest":"#ffffff","surface-variant":"#d3e4fe","on-secondary":"#ffffff","secondary":"#006a61","primary-fixed":"#e2dfff","on-primary-fixed-variant":"#3323cc","secondary-container":"#86f2e4","inverse-primary":"#c3c0ff","surface-dim":"#cbdbf5","on-primary":"#ffffff","primary-container":"#4f46e5","surface-tint":"#4d44e3","on-error-container":"#93000a","on-secondary-fixed":"#00201d","tertiary-fixed-dim":"#ffb77d","on-surface":"#0b1c30","surface-container-low":"#eff4ff","surface-bright":"#f8f9ff","primary":"#3525cd","background":"#f8f9ff","on-tertiary-fixed-variant":"#6e3900","on-background":"#0b1c30","on-surface-variant":"#464555","on-secondary-container":"#006f66","error":"#ba1a1a"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-sm":"1rem","space-lg":"1.5rem","space-xl":"2.5rem","space-xs":"0.25rem",margin:"2rem","space-sm":"0.5rem","space-md":"1rem",gutter:"1.5rem","margin-sm":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-sm":["13px",{lineHeight:"18px",fontWeight:"400"}],"title-lg":["17px",{lineHeight:"24px",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between py-5"><div class="flex flex-col gap-6"><div class="px-6 flex items-center gap-3"><img alt="SkillSwap Campus Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UKUBKIzmhv_cynJlJUZXMcb6TXW4x0DsDc3vu_CPe-uCZ107_p2Tt9jsUeinE83jvhsBlN2g4TjNRxLGDjV94u_tbzw5Xf6d0AByiYkmL8OxW_-YXi6OUWjiJnL3iUqqTfK5tdxsvnappHa_81Zl_eavkXmjVDTzrg-6B-67emM5bDKU4QCuQWDCB6OwjVoFrNbNbfIRePzjAu9K1UB1dJFtX3V1mhOGDsyYDoFy7Y_U0Cf4RuWakyl4Pk"/><div class="flex flex-col"><span class="font-title-lg text-title-lg text-on-surface leading-tight">SkillSwap</span><span class="font-label-sm text-label-sm text-primary-container tracking-wider uppercase">Campus Network</span></div></div><div class="mx-4 p-3 bg-surface-container-low rounded-xl flex items-center justify-between border border-outline-variant/20"><div class="flex items-center gap-2 overflow-hidden"><span class="material-symbols-outlined text-secondary text-lg">school</span><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Campus</span><span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Delhi Tech Campus</span></div></div><span class="material-symbols-outlined text-outline text-base">expand_more</span></div><nav class="flex flex-col gap-1 px-3" data-active-classes="bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm"><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-all bg-primary-container text-on-primary font-title-lg rounded-xl shadow-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-lg">space_dashboard</span><span>Overview</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="explore" href="#"><span class="material-symbols-outlined text-lg">explore</span><span>Explore Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="my-skills" href="#"><span class="material-symbols-outlined text-lg">psychology</span><span>My Skills</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="matches" href="#"><span class="material-symbols-outlined text-lg">auto_awesome</span><span>Matches</span><span class="ml-auto bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">4 New</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="exchanges" href="#"><span class="material-symbols-outlined text-lg">sync_alt</span><span>My Exchanges</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="messages" href="#"><span class="material-symbols-outlined text-lg">chat_bubble</span><span>Messages</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="calendar" href="#"><span class="material-symbols-outlined text-lg">calendar_today</span><span>Calendar</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="portfolio" href="#"><span class="material-symbols-outlined text-lg">verified_user</span><span>Portfolio</span></a></nav></div><div class="px-3 flex flex-col gap-1 border-t border-outline-variant/30 pt-3"><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-lg">settings</span><span>Settings</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-xl font-body-md text-body-md text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="landing" href="#"><span class="material-symbols-outlined text-lg">logout</span><span>Log Out</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-8 flex items-center justify-between"><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest rounded-lg border border-outline-variant/40 text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search skills, students, topics..." type="text"/></div></div><div class="flex items-center gap-4"><button class="flex items-center gap-2 bg-secondary text-on-secondary px-3.5 py-2 rounded-lg font-title-lg text-title-lg hover:bg-on-secondary-fixed-variant transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-lg">add</span><span>List a Skill</span></button><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span></button><div class="h-6 w-px bg-outline-variant/40"></div><div class="flex items-center gap-3 pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1Dq_-C9eH1c_BdTHgJBHHDjD3p1e3A8Ts-M4VDx0EXdmTsIAnHE5LE8XBUg0ShZNhWCES00rrfz9vVrLc0aVuLBug7dhFR4AgCUkpmZ7f_RIW4m6ZEGghdfE01n02B2gGBusp8K01-u0aeK-7V93xX3Mks6hg1iW6XtejBELSXFC8oBiAa291hv6PD9PSmlKkuFPW54Gfzd_Z_arC4Ku42G6hKWwh8IxtqiI1N4uy3DMexZYVURbLFg"/><div class="hidden md:flex flex-col text-left"><span class="font-title-lg text-title-lg text-on-surface leading-tight">Aditi Rao</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS '26 • Verified</span></div><span class="material-symbols-outlined text-outline text-base">arrow_drop_down</span></div></div></header><main class="relative pt-16 w-full min-h-screen bg-surface px-8 py-6"><div class="flex flex-col w-full">
+<!-- Top Welcome & Status Banner Area -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-lowest p-8 shadow-sm mb-8">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 right-1/3 w-80 h-80 rounded-full bg-secondary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6">
+<div class="flex flex-col gap-1.5 max-w-2xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Verified DTU Campus Member
+          </span>
+<span class="text-outline font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span> Academic Term 6
+          </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight leading-tight">
+          Hey, Aditi! <span class="text-primary font-display-lg">Ready to swap skills today?</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-outline">location_city</span>
+          Delhi Technological University • B.Tech Computer Science ’26 • DTU Central Campus
+        </p>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary font-title-lg text-title-lg hover:bg-primary transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span>Offer a New Skill</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-title-lg text-title-lg hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-lg text-secondary">manage_search</span>
+<span>Find a Skill Partner</span>
+</button>
+<button class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface font-title-lg text-title-lg hover:bg-surface-container-high transition-all" type="button">
+<span class="material-symbols-outlined text-lg text-tertiary">inbox</span>
+<span>Pending Requests</span>
+<span class="flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label-sm text-label-sm">2</span>
+</button>
+</div>
+</div>
+<!-- Profile Completion Strip -->
+<div class="pt-5 mt-2 border-t-0 bg-surface-container-low/70 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-xl">speed</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+              Profile 85% complete
+              <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">— Add campus availability to boost reciprocal match visibility by 2.4x</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">85%</span>
+</div>
+<!-- Progress Bar with visual micro-divisions -->
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-primary-container rounded-full transition-all duration-700" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container transition-all flex items-center gap-1.5 self-start md:self-auto shadow-sm flex-shrink-0" type="button">
+<span>Complete Availability</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- At-a-Glance Reciprocal Skill Balance Cards (4-Column Bento) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+<!-- Card 1: Teaching Offered -->
+<div class="group relative rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-secondary-container/20 pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-xl">school</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Teaching Active</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> High Demand
+          </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="font-display-lg text-display-lg text-on-surface">2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">skills offered</span>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">code</span> React Dev
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">terminal</span> Python Core
+          </span>
+</div>
+</div>
+<div class="mt-5 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Total students mentored:</span>
+<span class="font-title-lg text-title-lg text-on-surface">18 peers</span>
+</div>
+</div>
+<!-- Card 2: Learning Wanted -->
+<div class="group relative rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-primary-fixed/20 pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">psychology</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Seeking Growth</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Goal: 4 Skills
+          </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="font-display-lg text-display-lg text-on-surface">3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">skills in queue</span>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">draw</span> Figma UI/UX
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">mic</span> Public Speaking
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">movie</span> Video Edit
+          </span>
+</div>
+</div>
+<div class="mt-5 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Target term milestones:</span>
+<span class="font-title-lg text-title-lg text-on-surface">75% on track</span>
+</div>
+</div>
+<!-- Card 3: Active Exchanges -->
+<div class="group relative rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-tertiary-fixed/30 pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-xl">swap_horiz</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Live Swaps</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+            Today
+          </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="font-display-lg text-display-lg text-on-surface">3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">in progress</span>
+</div>
+<div class="p-2.5 rounded-xl bg-tertiary-fixed/30 text-on-tertiary-fixed flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">schedule</span>
+<span class="font-label-md text-label-md truncate">Next swap: 4:30 PM (DTU Library)</span>
+</div>
+</div>
+<div class="mt-5 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Completion rate:</span>
+<span class="font-title-lg text-title-lg text-on-surface">100% reliable</span>
+</div>
+</div>
+<!-- Card 4: Knowledge Hours & Rating -->
+<div class="group relative rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-secondary-fixed-dim/20 pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">workspace_premium</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Campus Karma</span>
+</div>
+<span class="flex items-center gap-1 font-label-md text-label-md px-2 py-0.5 rounded-full bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-amber-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span> / 5.0
+          </span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-display-lg text-display-lg text-on-surface">14.5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">hours swapped</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Across 12 verified reviews from Delhi Tech classmates
+        </p>
+</div>
+<div class="mt-5 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Exchange balance:</span>
+<span class="font-label-md text-label-md text-secondary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +2.5 hrs banked
+        </span>
+</div>
+</div>
+</div>
+<!-- Two-Column Primary Layout: 70% Left / 30% Right -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left / Primary Column (approx. 70% -> col-span-8) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Next Upcoming Session Banner (Heroic Card) -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-lowest p-7 shadow-sm">
+<!-- Colored top status bar indicator -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-container via-secondary to-secondary-container"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wide font-bold">
+                Next Session in 2 hours
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Today at 4:30 PM • 60 mins</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1.5 font-semibold">
+<span class="material-symbols-outlined text-sm">place</span>
+              DTU Central Library • Study Room 3B
+            </span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 bg-surface-container-low/50 rounded-xl p-5 mb-6">
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-full object-cover ring-2 ring-primary-container" data-alt="Close up portrait photograph of Rohan Verma, an Indian male university design student wearing minimalist round glasses and a casual indigo t-shirt, smiling warmly with campus background, natural ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtdjLFCj7CZfCAUU6NvKSuqlTz8j4vtUSyM4iMPwPh6i7-19EMVBiTF-aIp-_mhWVnqfLG9zCIU5O7ncyLsZfWzR1zptk8CyatsfXZ4kN_hFbxeHvJz7zValRIdvGK1ApdLt8LjvLTbXJNi7zad_8Ii33knP4jTNOHjfESxGswVzCmSwLLRZGp0Nn7zQwMLFUYQ4MglF3Um0lJNKTTIt7rKRSPt-wPcm1XN-iYI1h4XjqtvuD4-wJAhg"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">Figma Component Systems &amp; Tokens</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span>With <strong>Rohan Verma</strong></span>
+<span>•</span>
+<span>Design ’25</span>
+<span>•</span>
+<span class="flex items-center gap-0.5 text-secondary font-semibold">
+<span class="material-symbols-outlined text-xs">verified</span> Top Design Peer
+                </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Exchange Reciprocity</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1 mt-0.5">
+<span class="text-secondary font-label-md">Rohan teaches Figma</span>
+<span class="material-symbols-outlined text-xs text-outline">swap_horiz</span>
+<span class="text-primary font-label-md">You teach React</span>
+</span>
+</div>
+</div>
+<!-- Meeting Agenda Checklist & Micro-interactions -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-3">
+<span class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">checklist</span>
+              Collaborative Session Checklist (1 of 3 prepared)
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Shared with Rohan</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface line-through text-on-surface-variant">Review Figma Starter Kit</span>
+<span class="font-label-sm text-label-sm text-secondary">Completed by Aditi</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Auto-Layout &amp; Token Practice</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30 min block • Live Exercise</span>
+</div>
+</label>
+<label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+<input class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">React Props Mapping Q&amp;A</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30 min swap • Aditi leads</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Action Row -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-0 bg-surface-container-low/30 rounded-xl p-3">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-title-lg text-title-lg hover:bg-primary transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-lg">description</span>
+<span>Open Shared Notes &amp; Figma Canvas</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant font-title-lg text-title-lg hover:bg-surface-container hover:text-on-surface transition-all" type="button">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+<span>Reschedule</span>
+</button>
+</div>
+<button class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors px-2 py-1" type="button">
+<span class="material-symbols-outlined text-base">policy</span>
+<span>DTU Peer Session Guidelines</span>
+</button>
+</div>
+</div>
+<!-- Pending Exchange Requests Section (With Tab switcher) -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Exchange Requests</h2>
+<div class="flex rounded-xl bg-surface-container p-1 text-on-surface-variant font-label-md text-label-md">
+<button class="px-3 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-semibold shadow-sm" type="button">
+                Incoming (1)
+              </button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+                Outgoing (1)
+              </button>
+</div>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="#">
+<span>View archive</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+<!-- Incoming Request Card (Kavya Sharma) -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+<div class="flex items-start gap-4">
+<img class="w-12 h-12 rounded-full object-cover ring-2 ring-secondary-container" data-alt="Portrait photograph of Kavya Sharma, a female Indian electronics engineering student, wearing a smart casual olive green shirt and smiling confidently indoors on a modern university tech campus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgpnuazQ2h5EZTzpBlG8KplpypGhNmeRWHk3Y_TiRsp9jDHcItAFb5dj8bitAqAxr5ESpvhJDB1jZHU-919aOnCYdWTGmTcKgDaSiyBlYw-phqprdIcT20tPSct-o-L75MMPwbMsA8sP9k8Q36IhfdlG6uHOnGXfyxNjlBHYnBmhw1nSqqWONuZYJgke4OM6aB0JM3Z2AZerr-o6Wq7QBX-D-4fdY4FEgTlHDf9Cdrg02rcvUks_wM9A"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface">Kavya Sharma</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">DTU Verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Electronics ’25 • 4.8 Rating (9 Swaps Completed)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full self-start">
+              Received 3 hours ago
+            </span>
+</div>
+<!-- Reciprocal Swap Match Box -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-surface-container-low mb-4">
+<div class="flex flex-col gap-1.5 p-3 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary font-bold">Kavya Offers to Teach You:</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface">Data Analytics &amp; PostgreSQL</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Schema design, query optimization &amp; dashboard pipelines</span>
+</div>
+<div class="flex flex-col gap-1.5 p-3 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-primary font-bold">In Exchange for Your:</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface">React Development</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hooks, state machines &amp; live WebSocket feeds</span>
+</div>
+</div>
+<!-- Student Message Quote -->
+<div class="p-4 rounded-xl bg-surface-container-lowest border-l-4 border-primary-container mb-5 text-on-surface">
+<p class="font-body-md text-body-md italic text-on-surface-variant">
+              “Hey Aditi! I saw your React portfolio on the campus board. I’m currently building a fullstack IoT dashboard for our department capstone and would love hands-on React help in exchange for deep-dive SQL / Postgres database architecture!”
+            </p>
+</div>
+<!-- Action buttons for request -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-on-secondary font-title-lg text-title-lg hover:bg-on-secondary-fixed-variant transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span>Accept Exchange</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low text-on-surface font-title-lg text-title-lg hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-lg text-primary">edit_calendar</span>
+<span>Counter-Propose Time / Scope</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/30 font-title-lg text-title-lg transition-all ml-auto" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+<span>Decline</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Reciprocal Matches (Smart Campus Algorithm) -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">auto_awesome</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Top Reciprocal Matches on Campus</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-3 py-1 rounded-full">
+            Matches based on your 2 Offered &amp; 3 Wanted skills
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Reciprocal Match 1: Arjun Patel (98% match) -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Warm studio style headshot of Arjun Patel, an Indian college student in Information Technology, wearing a crisp navy polo shirt against a bright neutral collegiate library setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCopbWtKRm2YL3wG4YGdQD1gkZr9NnNgRjna-ej7K-8AJHjigSEii18iVhHsp5Q11TLPEPnxIquh9GP6fATSUEBNjtVOSBEYMOMerYOf0cL0ntpHko4oDsOrBznmb7cmwfyZSflhcb_iTdTXMIWju0FpSwD1sSVBPoJHUC9TrVTrfj0HRZ6QS0sGC-Xd7f1AL5Wi5n5QtmFxV4D6L7UVZ3y_YSkdKOjz1MOwcbiPHlKGa9DwV0n8S-jgw"/>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface">Arjun Patel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">IT ’25 • Debating Society Head</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">bolt</span> 98% Match
+                </span>
+</div>
+<!-- Match Explanation Diagram -->
+<div class="p-3.5 rounded-xl bg-surface-container-low mb-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary flex-shrink-0"></span>
+<span class="font-body-sm text-body-sm">
+<strong>He teaches:</strong> Public Speaking &amp; Pitching <span class="text-secondary font-label-sm font-bold">(In your wanted list!)</span>
+</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary flex-shrink-0"></span>
+<span class="font-body-sm text-body-sm">
+<strong>He wants:</strong> React Development <span class="text-primary font-label-sm font-bold">(You are an expert!)</span>
+</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                “Preparing for national hackathon pitches and need a frontend partner who can teach me React basics while I coach their stage presentation!”
+              </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+                5.0 (7 reviews)
+              </span>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-title-lg text-title-lg hover:bg-primary transition-all shadow-sm" type="button">
+<span>Propose Swap</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Reciprocal Match 2: Meera Sen (94% match) -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Creative outdoor candid portrait of Meera Sen, an Indian design and multimedia university student with a yellow notebook in hand, wearing a teal knit sweater, natural campus sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAofRH7l8uwjiBsQzWP6bxbhYwHBr6XnMekVxgXbXY1EUpMwMS2OBMZVMaMD4vJ0KiYNCpJH7mCUfYgjLtw7nUkJqabP_PMmX_Fgnm5eotjhdmV6w5kEcpZWB09WiFmA2Zun5hgnza-o2kTXaA1UAJ5a9fburpdcZ4ROKKuEn3IHawsTx4eE70FDWATOXMM6ulFGUaGKCHrOc35BZPLSEMUlgsxD8qJEhXSQyHlMLWHgSyIcTkl9jVmSQ"/>
+<div class="flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface">Meera Sen</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Media ’26 • DTU Film Club</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">bolt</span> 94% Match
+                </span>
+</div>
+<!-- Match Explanation Diagram -->
+<div class="p-3.5 rounded-xl bg-surface-container-low mb-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary flex-shrink-0"></span>
+<span class="font-body-sm text-body-sm">
+<strong>She teaches:</strong> Premiere &amp; DaVinci Video Editing <span class="text-secondary font-label-sm font-bold">(In your wanted list!)</span>
+</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary flex-shrink-0"></span>
+<span class="font-body-sm text-body-sm">
+<strong>She wants:</strong> Python Fundamentals <span class="text-primary font-label-sm font-bold">(You offer!)</span>
+</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                “Wanting to learn Python for media automation &amp; video scrapers. Happy to trade Premiere Pro color grading &amp; reel editing secrets!”
+              </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-amber-500" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.9 (11 reviews)
+              </span>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-title-lg text-title-lg hover:bg-primary transition-all shadow-sm" type="button">
+<span>Propose Swap</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (approx. 30% -> col-span-4) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Widget 1: "My Listed Skills" Quick Management with Availability Toggle -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-xl">tune</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">My Listed Skills</h3>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-sm">add</span> Add
+          </button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Skill Item 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface">React Development</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Adv</span>
+</div>
+<!-- Simulated interactive toggle switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-react" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Available for matches
+              </span>
+<span>8 Swap inquiries</span>
+</div>
+</div>
+<!-- Skill Item 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface">Python Fundamentals</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">Int</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-python" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Available for matches
+              </span>
+<span>4 Swap inquiries</span>
+</div>
+</div>
+</div>
+<!-- Global Status Bar -->
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Campus Swap Mode:</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold bg-surface-container px-2.5 py-0.5 rounded-md">
+            Active DTU Hours
+          </span>
+</div>
+</div>
+<!-- Widget 2: Recent Peer Messages Snippet -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">forum</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Recent Messages</h3>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">1 Unread</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Message 1 (Rohan Verma) -->
+<div class="p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Avatar portrait of Rohan Verma, Indian design student in glasses, relaxed setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmc2wdTe3OubI-Q0Ia6KCciZt0CRHYNvl6qLh1n7PWmq4fZWQsLmnu3qGYAgyAdy-F9iWqquW70RaG8xzZ-v5x6tQYA55vCb-AQbcVCdZkpGhG06kmc0xPMfdYsdWNKIsdCiCohh3RMziO8wbAkq7SABi3RS4E0fKlhpSWQl6OVpSf3dUrLQQ9zE7-FPdesBeUIzVN_0sdAho-5rj3TSEBM3nySHCBJyy7WI4larbsh3v7i1lxoiBeNg"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full ring-2 ring-surface-container-low"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-title-lg text-title-lg text-on-surface truncate">Rohan Verma</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">12m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface truncate font-semibold">
+                  “Shared the Figma mockups link for our 4:30 session!”
+                </p>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">link</span> figma.com/file/dtu-tokens...
+                </span>
+</div>
+</div>
+</div>
+<!-- Message 2 (Siddharth Nair) -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/50 hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Avatar headshot of Siddharth Nair, an Indian engineering student with cheerful smile and dark collared shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8A1V5PK6Uniy4CBIwXlhoSi0CU-tMjLhS8hqx7vyZ7_GS5_QweXhad4E4QWlxt9s_72o8tSPiB0YNeMjWmT2CEJSCUQUj-LnEyqAUl_fSVnoOaeECucP11PAoef6AXvHGcLG05nBj0UN4hCTKM3qjbqnJbp3Yyi7mhi2e9xUFZSCrZwrutFJjA8IYH5dNKe9EKnHRbODXftL6f0tVFv-NWj5SewtPrnAMemrMN2PsRi1vtuEVgWNn7g"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-title-lg text-title-lg text-on-surface truncate">Siddharth Nair</span>
+<span class="font-label-sm text-label-sm text-outline">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  “Thanks for the React hook pointers yesterday! Left you a 5-star review.”
+                </p>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-center rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-title-lg text-title-lg transition-colors" type="button">
+          Open Full Chat Inbox
+        </button>
+</div>
+<!-- Widget 3: Campus Peer Learning Tips (Safe Swapping Protocol) -->
+<div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm relative overflow-hidden">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-lg">shield</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Campus Peer Swap Safety</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+          To maintain safety and quality across Delhi Technological University exchanges:
+        </p>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-lg mt-0.5">apartment</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Stick to Verified Public Hubs</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Central Library, Nescafe Hub, or Dept Student Lounges.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">timelapse</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Strict 50/50 Time Allocation</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Divide 1-hour slots evenly: 30m teaching, 30m learning.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-tertiary text-lg mt-0.5">rate_review</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Log Completion for Karma</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Both peers scan the session QR to unlock credit &amp; reviews.</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 text-center">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">
+            Read Community Code of Conduct →
+          </a>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
