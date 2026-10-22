@@ -17,6 +17,23 @@ export interface SignUpResult {
   emailConfirmationRequired: boolean
 }
 
+export class AuthRateLimitError extends Error {
+  readonly isRateLimit = true
+  constructor(
+    message = 'Email service hourly rate limit reached. Supabase temporarily restricts verification emails to 3–4 per hour on the default mailer. Please wait a few minutes before trying again, or configure a custom SMTP provider in your Supabase Dashboard.'
+  ) {
+    super(message)
+    this.name = 'AuthRateLimitError'
+  }
+}
+
+export function isRateLimitError(err: unknown): boolean {
+  if (!err) return false
+  if (err instanceof AuthRateLimitError || (err as any)?.isRateLimit) return true
+  const msg = (err as any)?.message || String(err)
+  return msg.toLowerCase().includes('rate limit')
+}
+
 const isValidUUID = (id: string): boolean =>
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
 
@@ -58,21 +75,34 @@ export const authService = {
   },
 
   async signUp(data: SignUpData): Promise<SignUpResult> {
+    // Validate standard email format (accepts Gmail, Outlook, Yahoo, etc.)
+    const trimmedEmail = data.email.trim()
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(trimmedEmail)) {
+      throw new Error('Please provide a valid email address (e.g. you@example.com)')
+    }
+
     if (isSupabaseConfigured) {
       const redirectOrigin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173'
       const { data: authData, error } = await supabase.auth.signUp({
-        email: data.email,
+        email: trimmedEmail,
         password: data.password,
         options: {
           data: {
-            full_name: data.fullName,
+            full_name: data.fullName.trim(),
             institution: data.institution || 'Delhi Tech Campus (DTU)',
             major: data.major || 'Computer Science'
           },
           emailRedirectTo: redirectOrigin
         }
       })
-      if (error) throw error
+
+      if (error) {
+        if (isRateLimitError(error)) {
+          throw new AuthRateLimitError()
+        }
+        throw error
+      }
 
       const user = authData.user
       const session = authData.session
@@ -101,8 +131,8 @@ export const authService = {
         // Safe fallback insert under authenticated session
         const newProfile: Profile = {
           id: user.id,
-          full_name: data.fullName,
-          email: data.email,
+          full_name: data.fullName.trim(),
+          email: trimmedEmail,
           institution: data.institution || 'Delhi Tech Campus (DTU)',
           major: data.major || 'Computer Science',
           campus_hub: 'North Campus',
@@ -137,12 +167,12 @@ export const authService = {
       }
     }
 
-    // Local mode (offline or unconfigured)
+    // Local mode (offline or zero configuration fallback)
     const newId = `user-${Date.now()}`
     const newProfile: Profile = {
       id: newId,
-      full_name: data.fullName,
-      email: data.email,
+      full_name: data.fullName.trim(),
+      email: trimmedEmail,
       institution: data.institution || 'Delhi Tech Campus (DTU)',
       campus_hub: 'North Campus',
       major: data.major || 'Computer Science',
@@ -166,7 +196,7 @@ export const authService = {
     storage.setCurrentUserId(newId)
 
     return {
-      user: { id: newId, email: data.email },
+      user: { id: newId, email: trimmedEmail },
       profile: newProfile,
       session: null,
       emailConfirmationRequired: false
@@ -174,12 +204,19 @@ export const authService = {
   },
 
   async signIn(email: string, password?: string): Promise<{ profile: Profile; session?: any }> {
+    const trimmedEmail = email.trim()
+
     if (isSupabaseConfigured) {
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: trimmedEmail,
         password: password || 'Password123!'
       })
-      if (error) throw error
+      if (error) {
+        if (isRateLimitError(error)) {
+          throw new AuthRateLimitError('Too many sign-in attempts. Please wait a few moments before trying again.')
+        }
+        throw error
+      }
 
       // Retrieve existing profile created by database trigger or signup
       const { data: pData, error: pError } = await supabase
@@ -199,7 +236,7 @@ export const authService = {
         // Fallback insert if trigger hasn't fired yet
         activeProfile = {
           id: data.user.id,
-          full_name: data.user.user_metadata?.full_name || email.split('@')[0],
+          full_name: data.user.user_metadata?.full_name || trimmedEmail.split('@')[0],
           email: data.user.email,
           institution: data.user.user_metadata?.institution || 'Delhi Tech Campus (DTU)',
           major: data.user.user_metadata?.major || 'Computer Science',
@@ -231,7 +268,7 @@ export const authService = {
 
     // Local mode: match by email or fallback to Aditi Rao
     const profiles = storage.getProfiles()
-    const found = profiles.find((p) => p.email?.toLowerCase() === email.toLowerCase())
+    const found = profiles.find((p) => p.email?.toLowerCase() === trimmedEmail.toLowerCase())
     if (found) {
       storage.setCurrentUserId(found.id)
       return { profile: found }
@@ -241,8 +278,8 @@ export const authService = {
     const newId = `user-${Date.now()}`
     const createdProfile: Profile = {
       id: newId,
-      full_name: email.split('@')[0],
-      email,
+      full_name: trimmedEmail.split('@')[0],
+      email: trimmedEmail,
       institution: 'Delhi Tech Campus (DTU)',
       campus_hub: 'Main Campus',
       major: 'Computer Science',
@@ -272,28 +309,44 @@ export const authService = {
   },
 
   async resetPassword(email: string): Promise<boolean> {
+    const trimmedEmail = email.trim()
     if (isSupabaseConfigured) {
       const redirectOrigin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173'
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
         redirectTo: redirectOrigin
       })
-      if (error) throw error
+      if (error) {
+        if (isRateLimitError(error)) {
+          throw new AuthRateLimitError(
+            'Email rate limit reached for password recovery. Please wait a few minutes before trying again.'
+          )
+        }
+        throw error
+      }
       return true
     }
     return true
   },
 
   async resendConfirmation(email: string): Promise<boolean> {
+    const trimmedEmail = email.trim()
     if (isSupabaseConfigured) {
       const redirectOrigin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173'
       const { error } = await supabase.auth.resend({
         type: 'signup',
-        email,
+        email: trimmedEmail,
         options: {
           emailRedirectTo: redirectOrigin
         }
       })
-      if (error) throw error
+      if (error) {
+        if (isRateLimitError(error)) {
+          throw new AuthRateLimitError(
+            'Email service rate limit reached. Supabase limits confirmation emails to 3–4 per hour on the default mailer. Please wait a few minutes before retrying.'
+          )
+        }
+        throw error
+      }
       return true
     }
     return true

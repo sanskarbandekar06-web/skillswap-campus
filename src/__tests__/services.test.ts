@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { storage } from '../services/storageService'
-import { authService } from '../services/authService'
+import { authService, AuthRateLimitError, isRateLimitError } from '../services/authService'
 import { skillsService } from '../services/skillsService'
 import { matchingService } from '../services/matchingService'
 import { exchangeService } from '../services/exchangeService'
@@ -45,33 +45,56 @@ describe('SkillSwap Campus - Automated Core Service Tests', () => {
       expect(storage.getCurrentUserId()).toBe('user-aditi-001')
     })
 
-    it('registers a new student and handles confirmation/profile generation', async () => {
+    it('accepts personal email addresses (Gmail, Outlook, Yahoo) without university domain restrictions', async () => {
       try {
-        const testEmail = `new.student.${Date.now()}@dtu.ac.in`
+        const personalEmail = `student.test.${Date.now()}@gmail.com`
         const result = await authService.signUp({
-          email: testEmail,
+          email: personalEmail,
           password: 'Password123!Secure',
-          fullName: 'Kabir Test Student',
-          institution: 'IIT Delhi (IITD)',
-          major: 'Mathematics & Computing'
+          fullName: 'Priya Personal Account',
+          institution: 'NSUT Delhi',
+          major: 'Information Technology'
         })
 
         expect(result).toBeDefined()
         expect(result.user).toBeDefined()
-        if (result.emailConfirmationRequired) {
-          expect(result.session).toBeNull()
-        } else {
-          expect(result.profile?.full_name).toBe('Kabir Test Student')
-          expect(result.profile?.institution).toBe('IIT Delhi (IITD)')
+        // Institution must remain separate from personal email domain
+        if (result.profile) {
+          expect(result.profile.institution).toBe('NSUT Delhi')
+          expect(result.profile.email).toBe(personalEmail)
         }
       } catch (err: any) {
-        // If Supabase Cloud free tier SMTP rate limit is reached during test execution
-        if (err?.message?.includes('rate limit')) {
-          expect(err.message).toContain('rate limit')
+        if (isRateLimitError(err)) {
+          expect(err.isRateLimit).toBe(true)
         } else {
           throw err
         }
       }
+    })
+
+    it('validates standard email format and rejects malformed addresses', async () => {
+      await expect(
+        authService.signUp({
+          email: 'not-an-email-address',
+          password: 'Password123!',
+          fullName: 'Invalid User',
+          institution: 'Delhi Tech Campus (DTU)',
+          major: 'Computer Science'
+        })
+      ).rejects.toThrow(/valid email address/)
+    })
+
+    it('identifies and structures Supabase email rate limit errors correctly', () => {
+      const rawRateLimit = new Error('AuthApiError: email rate limit exceeded')
+      expect(isRateLimitError(rawRateLimit)).toBe(true)
+
+      const customRateLimit = new AuthRateLimitError()
+      expect(isRateLimitError(customRateLimit)).toBe(true)
+      expect(customRateLimit.message).toContain('rate limit')
+      expect(customRateLimit.message).toContain('3–4')
+
+      const unrelatedError = new Error('Invalid login credentials')
+      expect(isRateLimitError(unrelatedError)).toBe(false)
     })
 
     it('updates existing profile on onboarding without creating duplicate records', async () => {
